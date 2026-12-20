@@ -35,16 +35,43 @@
     $('tourPosition').textContent=(pos+1)+' من '+slides.length;
     $('tourDots').innerHTML=slides.map(function(_,i){return '<span class="'+(i===pos?'current':'')+'"></span>';}).join('');
     $('tourPrevious').disabled=pos===0;
+    if(root.FDISAlwaysIntro){$('tourNever').closest('label').hidden=true;$('tourStartInteractive').hidden=pos!==slides.length-1;$('tourTryDemo').hidden=true;$('tourBeginAuth').hidden=true;}
     $('tourNext').hidden=pos===slides.length-1;
     $('tourChoice').hidden=pos!==slides.length-1;
   }
   function open(){if(visible)return;stopGuided(false);pos=0;restoreFocus=document.activeElement;visible=true;$('tourNever').checked=true;$('firstTour').classList.add('open');$('firstTour').setAttribute('aria-hidden','false');draw();$('tourNext').focus();}
-  function close(){if($('tourNever').checked)markSeen();else allowRepeat();visible=false;$('firstTour').classList.remove('open');$('firstTour').setAttribute('aria-hidden','true');if(restoreFocus&&restoreFocus.focus)restoreFocus.focus();}
+  function dismissIntro(){
+    visible=false;
+    $('firstTour').classList.remove('open');
+    $('firstTour').setAttribute('aria-hidden','true');
+    document.documentElement.classList.remove('intro-gated');
+  }
+  function close(){
+    if(root.FDISAlwaysIntro){
+      dismissIntro();
+      if(root.FDISHosted&&root.FDISAccess&&root.FDISAccess.isLocked())root.FDISAccess.showAuthentication();
+      return;
+    }
+    if($('tourNever').checked)markSeen();else allowRepeat();
+    dismissIntro();
+    if(restoreFocus&&restoreFocus.focus)restoreFocus.focus();
+  }
+  function startAfterIntro(){
+    // Explicit intent must not depend on a stored seen flag or prior tour state.
+    dismissIntro();
+    if(root.FDISHosted&&root.FDISAccess&&root.FDISAccess.isLocked()){
+      root.FDISAccess.requestGuidedAfterAuthentication();
+      root.FDISAccess.showAuthentication();
+      return;
+    }
+    try{restartGuided();}catch(e){fallback(e);}
+  }
   $('tourNext').addEventListener('click',function(){if(pos<slides.length-1){pos++;draw();}});
   $('tourPrevious').addEventListener('click',function(){if(pos){pos--;draw();}});
   $('tourSkip').addEventListener('click',close);
+  $('tourBeginAuth').addEventListener('click',close);
   $('tourClose').addEventListener('click',close);
-  $('tourStartInteractive').addEventListener('click',function(){close();try{startGuided();}catch(e){fallback(e);}});
+  $('tourStartInteractive').addEventListener('click',startAfterIntro);
   $('tourTryDemo').addEventListener('click',function(){close();if(root.FDISApp)root.FDISApp.navigate('settings');});
   $('firstTour').addEventListener('click',function(ev){if(ev.target===$('firstTour'))close();});
   document.addEventListener('keydown',function(ev){if(!visible)return;if(ev.key==='Escape'){ev.preventDefault();close();}if(ev.key==='Tab'){
@@ -157,7 +184,7 @@
   function startGuided(){if(guided)return;guidedReplay=false;guided=true;stepIndex=0;shade.hidden=false;shade.setAttribute('aria-hidden','false');renderGuided();}
   // An explicit restart is UI-only: preserve localStorage's seen flag and all factory data.
   function restartGuided(){
-    if(visible){visible=false;$('firstTour').classList.remove('open');$('firstTour').setAttribute('aria-hidden','true');}
+    if(visible)dismissIntro();
     if(guided)stopGuided(false);
     var done=$('guidedDone');done.hidden=true;done.setAttribute('aria-hidden','true');
     guidedReplay=true;guided=true;stepIndex=0;shade.hidden=false;shade.setAttribute('aria-hidden','false');
@@ -176,9 +203,9 @@
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&guided){ev.preventDefault();stopGuided(false);}});
   $('restartTourHome').addEventListener('click',restartGuided);
   root.FDISTourGeometry={place:place};
-  root.FDISOnboarding={open:open,refreshJourney:refreshJourney,showContext:contextFor,startGuided:startGuided,restartGuided:restartGuided};
+  root.FDISOnboarding={open:open,refreshJourney:refreshJourney,showContext:contextFor,startGuided:startGuided,restartGuided:restartGuided,startAfterIntro:startAfterIntro};
   emptyMessages();
   // First visit only if localStorage is readable. If blocked, show tour per page load but never touch DB.
-  if(!flag())root.setTimeout(function(){if(!guided&&!visible)open();},180);
+  if(!root.FDISHosted&&(root.FDISAlwaysIntro||!flag()))root.setTimeout(function(){if(!guided&&!visible)open();},180);
   root.addEventListener('fdis:storage-ready',refreshJourney);
 })(window);

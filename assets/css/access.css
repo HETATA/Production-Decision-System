@@ -1,0 +1,32 @@
+/* Account gate is active on http(s) only; file:// is unaffected. */
+html.hosted-gated .app-shell {visibility:hidden !important;pointer-events:none !important}
+.auth-gate[hidden]{display:none !important}
+.auth-gate{position:fixed;inset:0;z-index:30050;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 70% 0%,#3b2b23 0%,#101418 55%);overflow-y:auto;color:#f5f4f0}
+.auth-box{width:min(100%,460px);background:#20272d;border:1px solid #46555f;border-radius:26px;padding:clamp(20px,4vw,38px);box-shadow:0 28px 85px #0007;text-align:right}
+.auth-mark{color:#efaa66;font-size:2.3rem}.auth-box h1{font-size:clamp(1.3rem,3vw,1.9rem);margin:8px 0}.auth-box p{line-height:1.75;color:#bac7ce}
+.auth-tabs{display:flex;gap:8px;margin:20px 0}.auth-tabs button{flex:1;cursor:pointer;padding:12px;border-radius:12px;color:#bac7ce;background:#293239;border:1px solid #46555f}.auth-tabs button.selected{background:#efaa66;color:#101418;border-color:#efaa66;font-weight:700}
+.auth-box label{display:block;font-weight:700;margin:14px 0 6px}.auth-box input{display:block;width:100%;box-sizing:border-box;padding:13px;border-radius:12px;background:#11181e;border:1px solid #52636e;color:#fff;font:inherit;direction:rtl}
+.auth-box input:focus,.auth-tabs button:focus-visible{outline:2px solid #efaa66;outline-offset:2px}.auth-box form>.button{display:block;width:100%;margin-top:20px;justify-content:center}.auth-box .auth-error{color:#ffb4b4;min-height:1.3em;font-weight:600}
+.auth-box .auth-disclaimer{font-size:.86rem;color:#f4d6ae}.auth-box .auth-security{font-size:.79rem;color:#c9d0d5}
+/* The published greeting owns the screen until the user explicitly continues. */
+html.hosted-gated .tour-backdrop.open{z-index:30060}
+html.hosted-gated .tour-never,html.hosted-authorized .tour-never{display:none !important}
+html.hosted-gated #tourTryDemo,html.hosted-authorized #tourTryDemo{display:none !important}
+html.hosted-gated #tourSkip{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:30065;min-width:140px;box-shadow:0 8px 36px #0009}
+html.hosted-gated .tour-dialog{padding-bottom:76px}
+@media(max-width:600px){.auth-gate{padding:12px}.auth-box{padding:22px;border-radius:20px}html.hosted-gated .tour-dialog{max-height:calc(100dvh - 20px);overflow-y:auto}}
+@media(prefers-reduced-motion:reduce){.auth-gate,.auth-box,html.hosted-gated #tourSkip{animation:none !important;transition:none !important}}
+
+/* Fresh intro on every file:// navigation, without touching the original database. */
+html.intro-gated .app-shell{visibility:hidden !important;pointer-events:none !important}
+html.intro-gated .tour-backdrop.open{z-index:30060}
+html.intro-gated .tour-never{display:none !important}
+html.intro-gated #tourTryDemo{display:none !important}
+html.intro-gated #tourSkip{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:30065;min-width:140px;box-shadow:0 8px 36px #0009}
+html.intro-gated .tour-dialog{padding-bottom:76px}
+@media(max-width:600px){html.intro-gated .tour-dialog{max-height:calc(100dvh - 20px);overflow-y:auto}}
+@media(prefers-reduced-motion:reduce){html.intro-gated #tourSkip{animation:none !important;transition:none !important}}
+
+/* Once the introduction is dismissed, only the guided spotlight sits above the app. */
+html:not(.hosted-gated):not(.intro-gated) .guided-layer:not([hidden]){z-index:30100}
+html:not(.hosted-gated):not(.intro-gated) .guided-done-wrap:not([hidden]){z-index:30101}

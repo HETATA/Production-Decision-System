@@ -2,7 +2,7 @@
   "use strict";
 
   var moduleInfo = {
-    factory: { title: "تعريف المصنع", description: "ابدأ بتحديد هوية المصنع وطبيعة نشاطه ومراحل التشغيل الأساسية.", badge: "الخطوة الأولى", icon: "i-building", headline: "عرّف المصنع قبل إدخال تفاصيل التشغيل.", body: "هذه الصفحة هي نقطة البداية لتكوين ملف المصنع. حقول الإدخال والحفظ الفعلي ستُبنى في مرحلة البيانات التالية.", tiles: ["معلومات المصنع", "طبيعة النشاط", "تقويم التشغيل"] },
+    factory: { title: "تعريف المصنع", description: "النموذج الحالي يدعم مصنعًا واحدًا ضمن مساحة عمل المتصفح.", badge: "نطاق الاستخدام", icon: "i-building", headline: "المصنع الذي تخطط له", body: "أدخل المنتجات والماكينات والخامات والطلبات في الصفحات المخصصة. الماكينات بدائل لإنتاج المنتج كاملًا وليست مراحل متتابعة، ولا يوجد تتبع WIP أو ربط آلي مع أنظمة المصنع.", tiles: ["المنتجات والطلبات", "الماكينات والخامات", "التحقق ثم التخطيط"] },
     products: { title: "المنتجات", description: "مساحة مخصصة لتعريف المنتجات ووحدات القياس ومكونات كل منتج.", badge: "قريبًا", icon: "i-box", headline: "كل منتج له تعريف واضح ومواصفات قابلة للربط.", body: "ستُضاف سجلات المنتجات وحقولها وعلاقاتها بالخامات والماكينات في مرحلة بناء بيانات المصنع.", tiles: ["قائمة المنتجات", "مواصفات المنتج", "الخامات المرتبطة"] },
     machines: { title: "الماكينات", description: "إدارة الماكينات والأقسام والطاقة الإنتاجية والتوافق مع المنتجات.", badge: "قريبًا", icon: "i-cog", headline: "كوّن صورة دقيقة عن موارد المصنع.", body: "سيتم لاحقًا إضافة بيانات الماكينات وساعات التشغيل والكفاءة والتوقفات والمنتجات المتوافقة.", tiles: ["سجل الماكينات", "القدرات التشغيلية", "التوافق والصيانة"] },
     materials: { title: "الخامات", description: "تعريف المواد الخام والأرصدة والتكاليف ومعدلات الاستهلاك.", badge: "قريبًا", icon: "i-layers", headline: "اربط كل منتج باحتياجاته من الخامات.", body: "سيتم بناء سجل الخامات والمخزون الابتدائي ووحدات القياس ومعدلات الاستهلاك في مرحلة البيانات.", tiles: ["دليل الخامات", "الأرصدة المتاحة", "معدلات الاستهلاك"] },
@@ -152,6 +152,10 @@
     });
   }
 
-  initializeLocalStorage();
+  var protocolNode=document.getElementById("runtimeProtocol"),connectionNode=document.getElementById("runtimeConnection");
+  if (protocolNode) protocolNode.textContent=window.FDISHosted?window.location.protocol+"//":"file://";
+  if (connectionNode) connectionNode.textContent=window.FDISHosted?"يلزم لتحميل الموقع":"غير مطلوب لفتح الملفات";
+  if (!window.FDISHosted) initializeLocalStorage();
+  else window.addEventListener("fdis:account-ready", initializeLocalStorage);
   window.FDISApp = { navigate: navigate, showToast: showToast };
 })();

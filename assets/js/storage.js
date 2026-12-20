@@ -4,6 +4,7 @@
 
   var DB_NAME = "factory_decision_intelligence";
   var DB_VERSION = 4;
+  var selectedAccountDb = !global.FDISHosted;
   var dbPromise = null;
   var RECORD_STORES = [
     "products", "machines", "materials", "orders",
@@ -13,7 +14,16 @@
   var ALL_STORES = ["app_meta", "settings"].concat(RECORD_STORES);
   var FACTORY_STORES=RECORD_STORES.filter(function (name) {return name!=="production_runs";});
 
+  function selectAccountDatabase(accountId) {
+    if (!global.FDISHosted) return;
+    if (!/^[a-f0-9]{32}$/.test(String(accountId))) throw new Error("معرّف حساب غير صالح.");
+    if (dbPromise) dbPromise.then(function(db){db.close();}).catch(function(){});
+    dbPromise = null;
+    DB_NAME = "factory_decision_intelligence_user_" + accountId;
+    selectedAccountDb = true;
+  }
   function openDatabase() {
+    if (!selectedAccountDb) return Promise.reject(new Error("يجب تسجيل الدخول قبل قراءة بيانات المصنع."));
     if (!global.indexedDB) return Promise.reject(new Error("التخزين المحلي IndexedDB غير متاح في هذا المتصفح."));
     if (dbPromise) return dbPromise;
     dbPromise = new Promise(function (resolve, reject) {
@@ -187,7 +197,8 @@
   global.FDISStorage = {
     open: openDatabase, put: put, get: get, getAll: getAll, deleteRecord: deleteRecord,
     replaceFactoryData: replaceFactoryData, replaceAll: replaceAll, clearAll: clearAll, saveProductionRun:saveProductionRun, clearProductionRuns:clearProductionRuns,
-    initialize: initialize, databaseName: DB_NAME, databaseVersion: DB_VERSION,
+    // Stable logical name in JSON backups maintains compatibility across accounts. Physical IDB name is account-scoped.
+    initialize: initialize, selectAccountDatabase:selectAccountDatabase, databaseName: DB_NAME, databaseVersion: DB_VERSION,
     recordStores: RECORD_STORES.slice(), allStores: ALL_STORES.slice()
   };
 })(window);
