@@ -1,0 +1,443 @@
+{
+  "datasetCounts": {
+    "products": 8,
+    "machines": 5,
+    "materials": 6,
+    "orders": 12
+  },
+  "start": "2026-12-20",
+  "results": [
+    {
+      "mode": "LP",
+      "status": "Optimal",
+      "profit": 389150.57964782265,
+      "objective": 389150.57964782376,
+      "buildMs": 9.397923999999989,
+      "solveMs": 65.652784,
+      "variables": 531,
+      "integerVariables": 0,
+      "constraints": 278,
+      "audit": true,
+      "maxViolation": 7.275957614183426e-12,
+      "shortageOrders": [
+        {
+          "order": "ORD-DEMO-003",
+          "quantity": 250,
+          "fulfilled": 215.5729729729708,
+          "late": 15.380619934498299,
+          "shortage": 34.4270270270292,
+          "mandatory": true
+        }
+      ],
+      "lateOrders": [
+        {
+          "order": "ORD-DEMO-003",
+          "quantity": 250,
+          "fulfilled": 215.5729729729708,
+          "late": 15.380619934498299,
+          "shortage": 34.4270270270292,
+          "mandatory": true
+        },
+        {
+          "order": "ORD-DEMO-009",
+          "quantity": 145,
+          "fulfilled": 145,
+          "late": 21.838827615864815,
+          "shortage": 0,
+          "mandatory": true
+        }
+      ],
+      "bindingCapacities": [
+        {
+          "id": "capacity_0_0",
+          "margin": -2.7355895326763857e-13,
+          "available": 8
+        },
+        {
+          "id": "capacity_0_1",
+          "margin": 8.881784197001252e-16,
+          "available": 8
+        },
+        {
+          "id": "capacity_0_8",
+          "margin": -6.394884621840902e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_0_9",
+          "margin": -2.7355895326763857e-13,
+          "available": 8
+        },
+        {
+          "id": "capacity_0_10",
+          "margin": -2.7355895326763857e-13,
+          "available": 8
+        },
+        {
+          "id": "capacity_0_11",
+          "margin": 8.881784197001252e-16,
+          "available": 8
+        },
+        {
+          "id": "capacity_1_0",
+          "margin": 2.842170943040401e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_1_1",
+          "margin": -4.085620730620576e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_1_2",
+          "margin": -4.085620730620576e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_1_3",
+          "margin": -4.085620730620576e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_1_6",
+          "margin": 2.6645352591003757e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_1_7",
+          "margin": -4.085620730620576e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_1_8",
+          "margin": -4.085620730620576e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_1_9",
+          "margin": -3.019806626980426e-14,
+          "available": 6
+        },
+        {
+          "id": "capacity_2_0",
+          "margin": 3.4638958368304884e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_2_1",
+          "margin": 3.907985046680551e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_2_2",
+          "margin": 5.3290705182007514e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_2_3",
+          "margin": 5.3290705182007514e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_2_4",
+          "margin": 5.3290705182007514e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_2_5",
+          "margin": 1.6076029396572267e-13,
+          "available": 8
+        },
+        {
+          "id": "capacity_2_6",
+          "margin": 1.6076029396572267e-13,
+          "available": 8
+        },
+        {
+          "id": "capacity_2_7",
+          "margin": 1.1191048088221578e-13,
+          "available": 8
+        },
+        {
+          "id": "capacity_2_8",
+          "margin": 1.5987211554602254e-13,
+          "available": 8
+        },
+        {
+          "id": "capacity_2_9",
+          "margin": 3.4638958368304884e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_2_10",
+          "margin": 3.4638958368304884e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_2_11",
+          "margin": 4.263256414560601e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_2_12",
+          "margin": 5.3290705182007514e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_2_13",
+          "margin": 5.3290705182007514e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_3_0",
+          "margin": -1.3677947663381929e-13,
+          "available": 8
+        },
+        {
+          "id": "capacity_3_4",
+          "margin": -1.1191048088221578e-13,
+          "available": 6.5
+        },
+        {
+          "id": "capacity_3_5",
+          "margin": 8.881784197001252e-15,
+          "available": 8
+        },
+        {
+          "id": "capacity_3_6",
+          "margin": -1.2079226507921703e-13,
+          "available": 8
+        },
+        {
+          "id": "capacity_3_7",
+          "margin": -1.3677947663381929e-13,
+          "available": 8
+        },
+        {
+          "id": "capacity_3_11",
+          "margin": -1.3855583347321954e-13,
+          "available": 8
+        },
+        {
+          "id": "capacity_3_12",
+          "margin": -1.3855583347321954e-13,
+          "available": 8
+        },
+        {
+          "id": "capacity_3_13",
+          "margin": -1.3855583347321954e-13,
+          "available": 8
+        },
+        {
+          "id": "capacity_4_1",
+          "margin": -5.5067062021407764e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_4_2",
+          "margin": -5.5067062021407764e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_4_3",
+          "margin": -5.5067062021407764e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_4_4",
+          "margin": -2.2026824808563106e-13,
+          "available": 8
+        },
+        {
+          "id": "capacity_4_5",
+          "margin": -2.611244553918368e-13,
+          "available": 8
+        },
+        {
+          "id": "capacity_4_6",
+          "margin": -1.5987211554602254e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_4_7",
+          "margin": -4.796163466380676e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_4_8",
+          "margin": -4.796163466380676e-14,
+          "available": 8
+        },
+        {
+          "id": "capacity_4_9",
+          "margin": -5.5067062021407764e-14,
+          "available": 8
+        }
+      ],
+      "nearCapacityDays": 45,
+      "nearByMachine": [
+        {
+          "machine": "خلية إنتاج متكاملة A",
+          "nearFullDays": 6
+        },
+        {
+          "machine": "خلية إنتاج متكاملة B",
+          "nearFullDays": 8
+        },
+        {
+          "machine": "خلية إنتاج متكاملة C",
+          "nearFullDays": 14
+        },
+        {
+          "machine": "خلية إنتاج متكاملة D",
+          "nearFullDays": 8
+        },
+        {
+          "machine": "خلية إنتاج متكاملة E",
+          "nearFullDays": 9
+        }
+      ],
+      "lowStockWarnings": 7,
+      "mandatoryShortageWarnings": [
+        "ORD-DEMO-003"
+      ],
+      "rawZero": [
+        {
+          "material": "قماش دنيم أزرق",
+          "daysZero": [
+            2,
+            8,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "minRawStock": [
+        {
+          "material": "قماش قطني جيرسيه",
+          "minEndStock": 1258.478038815115
+        },
+        {
+          "material": "قماش بيكيه",
+          "minEndStock": 403.80923319474107
+        },
+        {
+          "material": "قماش دنيم أزرق",
+          "minEndStock": 0
+        },
+        {
+          "material": "قماش ميلتون",
+          "minEndStock": 469.0845926424222
+        },
+        {
+          "material": "خيط خياطة",
+          "minEndStock": 285.6903419289619
+        },
+        {
+          "material": "إكسسوارات وملصقات تعبئة",
+          "minEndStock": 743.5803290657433
+        }
+      ],
+      "penaltyWarnings": []
+    },
+    {
+      "mode": "MILP",
+      "status": "Optimal",
+      "profit": 386537.66327558993,
+      "objective": 386537.6632755913,
+      "buildMs": 6.115639999999985,
+      "solveMs": 1419.873576,
+      "variables": 531,
+      "integerVariables": 447,
+      "constraints": 278,
+      "audit": true,
+      "maxViolation": 7.503331289626658e-12,
+      "shortageOrders": [
+        {
+          "order": "ORD-DEMO-003",
+          "quantity": 250,
+          "fulfilled": 215,
+          "late": 17,
+          "shortage": 35,
+          "mandatory": true
+        }
+      ],
+      "lateOrders": [
+        {
+          "order": "ORD-DEMO-003",
+          "quantity": 250,
+          "fulfilled": 215,
+          "late": 17,
+          "shortage": 35,
+          "mandatory": true
+        },
+        {
+          "order": "ORD-DEMO-009",
+          "quantity": 145,
+          "fulfilled": 145,
+          "late": 23,
+          "shortage": 0,
+          "mandatory": true
+        }
+      ],
+      "bindingCapacities": [],
+      "nearCapacityDays": 45,
+      "nearByMachine": [
+        {
+          "machine": "خلية إنتاج متكاملة A",
+          "nearFullDays": 6
+        },
+        {
+          "machine": "خلية إنتاج متكاملة B",
+          "nearFullDays": 8
+        },
+        {
+          "machine": "خلية إنتاج متكاملة C",
+          "nearFullDays": 14
+        },
+        {
+          "machine": "خلية إنتاج متكاملة D",
+          "nearFullDays": 8
+        },
+        {
+          "machine": "خلية إنتاج متكاملة E",
+          "nearFullDays": 9
+        }
+      ],
+      "lowStockWarnings": 8,
+      "mandatoryShortageWarnings": [
+        "ORD-DEMO-003"
+      ],
+      "rawZero": [],
+      "minRawStock": [
+        {
+          "material": "قماش قطني جيرسيه",
+          "minEndStock": 1256.648770522432
+        },
+        {
+          "material": "قماش بيكيه",
+          "minEndStock": 403.809233194741
+        },
+        {
+          "material": "قماش دنيم أزرق",
+          "minEndStock": 0.6095041322296808
+        },
+        {
+          "material": "قماش ميلتون",
+          "minEndStock": 467.9781438134531
+        },
+        {
+          "material": "خيط خياطة",
+          "minEndStock": 285.55593539997096
+        },
+        {
+          "material": "إكسسوارات وملصقات تعبئة",
+          "minEndStock": 731.2220176302196
+        }
+      ],
+      "penaltyWarnings": []
+    }
+  ]
+}

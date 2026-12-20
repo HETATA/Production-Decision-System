@@ -1,0 +1,6 @@
+HiGHS.js npm package version: 1.16.1
+Upstream HiGHS version: 1.16.1
+Git hash: ae2dc9e
+License: MIT
+Phase 1 status: User-confirmed 8/8 tests passed on Brave from file://.
+Phase 2 status: Preserved locally; not loaded or invoked by the UI.

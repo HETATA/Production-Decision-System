@@ -1,0 +1,3 @@
+Baseline commit (قبل بدء 4-ب): db26381dd6aad7e0922025d8f92bf9c370ddcf1d
+Final commit (بعد نجاح الاختبارات): استخدم git log -1 --format=%H
+راجع Git history بواسطة: git log --oneline -2

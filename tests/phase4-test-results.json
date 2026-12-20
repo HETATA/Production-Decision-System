@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "tests": [
+    "v2 IndexedDB schema upgraded to v3 without deleting old records",
+    "legacy records normalized safely (unit kind, availability, efficiency, hard constraint default)",
+    "new stores created",
+    "planning defaults created with integer mode off",
+    "demo dataset passes readiness without errors",
+    "minimum material stock is warning only",
+    "future receipt / finished goods / product-machine pair / daily capacity records validate",
+    "new v2 JSON backup validates and contains all new stores",
+    "new v2 restore keeps new planning records",
+    "legacy v1 JSON backup accepted and normalized",
+    "legacy v1 restore keeps old rows and initializes new stores empty",
+    "tampered JSON backup rejected by checksum",
+    "invalid future receipt rejected by readiness validation"
+  ],
+  "counts": {
+    "products": 4,
+    "machines": 5,
+    "materials": 8,
+    "orders": 5,
+    "material_receipts": 1,
+    "finished_goods_opening_stock": 1,
+    "product_machine_options": 1,
+    "machine_capacity_overrides": 1
+  },
+  "legacyMigrated": true,
+  "errors": 1,
+  "warnings": 5
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "name": "basic",
+    "expected": 19,
+    "actual": 19,
+    "status": "Optimal",
+    "feasible": true,
+    "maxViolation": 0,
+    "passed": true
+  },
+  {
+    "name": "shortage",
+    "expected": -85,
+    "actual": -85,
+    "status": "Optimal",
+    "feasible": true,
+    "maxViolation": 0,
+    "passed": true
+  },
+  {
+    "name": "availability",
+    "expected": 21.7,
+    "actual": 21.7,
+    "status": "Optimal",
+    "feasible": true,
+    "maxViolation": 0,
+    "passed": true
+  },
+  {
+    "name": "integerLP",
+    "expected": 20,
+    "actual": 20,
+    "status": "Optimal",
+    "feasible": true,
+    "maxViolation": 0,
+    "passed": true
+  },
+  {
+    "name": "integerMILP",
+    "expected": 19,
+    "actual": 19,
+    "status": "Optimal",
+    "feasible": true,
+    "maxViolation": 0,
+    "passed": true
+  }
+]

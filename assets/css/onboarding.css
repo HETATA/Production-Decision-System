@@ -1,0 +1,116 @@
+/* Layout overrides use only the centralized :root palette in app.css. */
+body,html{background:var(--bg);color:var(--text)}
+.sidebar{background:var(--sidebar-bg);border-color:var(--line)}
+.topbar{background:var(--sidebar-bg);border-color:var(--line)}
+.sidebar .brand-copy span,.breadcrumb,.nav-caption,.nav-item,.nav-item small,.sidebar-footer,.page-heading p,.eyebrow,.help-button,.profile-name{color:var(--muted)}
+.nav-item:hover{background:var(--surface-subtle);color:var(--text)}
+.nav-item.active{background:var(--blue-soft);color:var(--primary)}
+.nav-item.active::before,.eyebrow-dot{background:var(--primary)}
+.brand-mark,.button-primary{background:var(--primary);color:var(--primary-contrast);box-shadow:none}
+.button-primary:hover{background:var(--blue-dark);color:var(--primary-contrast)}
+.button-secondary,.icon-button{background:var(--surface-raised);color:var(--text);border-color:var(--line)}
+.page-heading h1,.section-heading h2,.card-heading h2,.home-section h2,.home-panel h2{color:var(--text)}
+.surface-card,.stat-card,.home-feature,.home-panel,.settings-card,.plan-card,.data-table-card,.report-controls,.workspace-switcher,.placeholder-tile,.journey-card{background:var(--surface-solid);color:var(--text);border-color:var(--line)}
+.home-hero,.welcome-banner{background:linear-gradient(115deg,var(--surface-solid),var(--sidebar-bg));border-color:var(--line)}
+.home-hero h1,.home-feature h3,.home-steps strong,.home-panel strong,.welcome-content h2,.home-hero h1 span{color:var(--text)}
+.home-hero p,.home-feature p,.home-panel p,.home-steps p,.welcome-content p,.section-heading p,.card-heading p{color:var(--muted)}
+.home-eyebrow,.home-hero h1 span,.banner-kicker,.text-button{color:var(--primary)}
+.home-feature-icon,.home-count-grid>div,.home-next,.home-note,.home-caution,.section-tag,.sidebar-note{background:var(--surface-subtle);color:var(--text);border-color:var(--line)}
+.home-feature-icon,.home-count-grid strong,.sidebar-note strong{color:var(--primary)}
+.home-count-grid span,.sidebar-note small{color:var(--muted)}
+.brand-copy strong,.breadcrumb strong,.sidebar-note,.offline-pill{color:var(--text)}
+input,select,textarea{background:var(--surface-raised);color:var(--text);border-color:var(--line);color-scheme:dark}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+.data-table,.report-controls,.data-table th,.data-table td,.plan-table-wrap,.data-table-wrap{color:var(--text);border-color:var(--line)}
+.data-table th,.report-controls,.settings-value,.settings-row,.status-card,.stat-card,.progress-card,.about-mark{background:var(--surface-solid);color:var(--text);border-color:var(--line)}
+.data-table tbody tr:nth-child(even){background:var(--surface-raised)}
+.plan-disclaimer,.viz-hint,.viz-legend,.viz-graph,.step-copy small,.settings-row small{color:var(--muted)}
+.viz-graph svg text,.viz-value,.viz-graph .viz-value{fill:var(--text)}
+.viz-gridline{stroke:var(--line)}
+.viz-binding{background:var(--blue-soft)!important;border-color:var(--primary)!important}
+.full-demo-settings-card{background:var(--surface-solid);border-color:var(--line)}
+.status-value.good,.green-value{color:var(--success)}
+.button-danger,.error-message,.plan-error{color:var(--danger)}
+/* Header, empty pages and controls remain legible on dark surfaces. */
+.module-hero,.data-empty,.modal-backdrop .record-modal,.help-modal,.plan-metric,.plan-summary,.toast{background:var(--surface-solid);color:var(--text);border-color:var(--line)}
+.module-hero h2,.data-empty strong,.record-modal h2{color:var(--text)}
+/* Reports deliberately retain a separate white print surface, independent of UI palette. */
+#view-reports .report-document,#reportPrintable{background:white!important;color:#172439!important;color-scheme:light}
+#reportPrintable .report-table,#reportPrintable .report-table td{color:#172439!important}
+#reportPrintable .report-table th{color:#163e64!important}
+/* Compact help strip, added to each page without changing model/data. */
+.context-help{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 16px;margin-bottom:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-solid);color:var(--text)}
+.context-help summary{cursor:pointer;font-weight:700;color:var(--primary)}
+.context-help[open] summary{margin-bottom:10px}
+.context-help .context-body{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.context-help p{margin:0;color:var(--muted);font-size:12px;flex:1 1 230px}
+.context-help .button{min-height:33px}
+/* Read-only journey */
+.journey-card{margin-bottom:25px;padding:24px}
+.journey-progress{height:12px;background:var(--surface-subtle);border-radius:20px;overflow:hidden;margin:17px 0 9px}
+.journey-progress>span{display:block;width:0;height:100%;background:var(--success);transition:width .3s ease}
+.journey-steps{list-style:none;padding:0;margin:12px 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.journey-steps li{display:flex;gap:9px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:11px;color:var(--muted)}
+.journey-steps li.done{color:var(--success)}
+.journey-steps li.current{color:var(--text);border-color:var(--primary)}
+/* Guided tour */
+.tour-backdrop{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.76);padding:15px}
+.tour-backdrop.open{display:flex}
+.tour-dialog{width:min(100%,525px);padding:27px;border:1px solid var(--line);border-radius:24px;background:var(--surface-solid);color:var(--text);box-shadow:var(--shadow-card)}
+.tour-top,.tour-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tour-kicker{color:var(--muted)}.tour-exit{background:transparent;color:var(--text);border:0;font-size:25px}
+.tour-mark{font-size:34px;color:var(--accent);margin:20px 0 7px}.tour-dialog h2{font-size:25px;margin:0 0 12px}.tour-dialog p{font-size:14px;color:var(--muted);line-height:1.9;min-height:69px}
+.tour-dots{display:flex;gap:7px;margin:15px 0}.tour-dots span{width:8px;height:8px;border-radius:50%;background:var(--line)}.tour-dots span.current{background:var(--primary);width:24px}
+.tour-never{display:flex;align-items:center;gap:8px;margin-bottom:20px;color:var(--muted);font-size:12px}
+.tour-actions{justify-content:flex-end;flex-wrap:wrap}.tour-actions .button:first-child{margin-inline-end:auto}
+/* Helpful empty states: no invented results */
+.tour-empty{padding:24px;text-align:center;border:1px dashed var(--line);border-radius:15px;background:var(--surface-solid);color:var(--muted)}
+.tour-empty strong{display:block;color:var(--text);margin-bottom:8px}
+@media(max-width:700px){.journey-steps{grid-template-columns:1fr}.journey-card{padding:16px}.context-help{padding:10px}.tour-dialog{padding:20px}}
+@media(prefers-reduced-motion:reduce){.journey-progress>span,.tour-backdrop,.context-help{transition:none!important;animation:none!important}}
+@media print{.tour-backdrop,.context-help,.journey-card{display:none!important}#reportPrintable,#view-reports .report-document{background:white!important;color:#172439!important}}
+.home-steps li{background:var(--surface-solid);border-color:var(--line)}
+.home-step-num{background:var(--surface-subtle);color:var(--accent)}
+.home-caution{color:var(--warning)!important}
+.home-next,.home-note{color:var(--text)!important}
+.home-panel,.home-feature{box-shadow:var(--shadow-card)}
+.plan-card h2,.stat-value,.progress-card h2,.status-card h2{color:var(--text)}
+.record-modal,.help-modal{background:var(--surface-solid)!important;color:var(--text)!important}
+#view-reports .report-document h1,#view-reports .report-document h2,#view-reports .report-document h3{color:#154a81}
+@media(prefers-reduced-motion:reduce){.view-panel,#view-welcome.active .home-feature,#view-welcome.active .home-panel{animation:none!important;transition:none!important}}
+/* Contrast audit: original light-theme component labels remain readable in dark mode. */
+.stat-label,.stat-foot,.step-state,.status-row small,.status-footnote,.settings-row small,.about-mark small,.main-footer,.module-hero-copy p,.placeholder-tile p,.help-modal p,.help-modal li{color:var(--muted)}
+.stat-value,.step-copy strong,.status-row strong,.settings-row strong,.about-mark strong,.bottom-note strong,.placeholder-tile h3,.module-hero-copy h2,.profile-name,.workspace-copy strong{color:var(--text)}
+.progress-count,.progress-track,.step-number,.step-action,.status-symbol,.status-footnote,.bottom-note,.coming-badge,.module-hero,.module-hero-icon,.tile-status,.profile-avatar,.status-value.neutral{background:var(--surface-subtle);color:var(--text);border-color:var(--line)}
+.progress-track span{background:var(--primary)}
+.step-row,.status-row,.settings-row,.about-mark{border-color:var(--line)}
+.progress-card,.status-card,.placeholder-tile{background:var(--surface-solid)}
+.status-indicator,.offline-pill{color:var(--success)}
+.viz-tile{background:var(--surface-solid);border-color:var(--line)}
+.viz-tile h3,.viz-graph text{color:var(--text);fill:var(--text)}
+.record-form-grid label,.plan-form-row label,.settings-row label{color:var(--text)}
+.data-page-heading p,.data-empty p,.plan-status,.plan-missing-grid,.plan-warnings{color:var(--muted)}
+.report-controls{background:var(--surface-solid)}
+/* Printing must not inherit the dark palette. */
+@media print{#reportPrintable,#reportPrintable *{color:#172439!important}#reportPrintable svg text{fill:#172439!important}}
+
+/* Interactive nine-step walkthrough. Transparent spotlight + viewport-clamped card. */
+.tour-note{color:var(--warning)!important;font-size:12px!important;min-height:0!important}
+.tour-choice{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.tour-choice[hidden]{display:none}
+.tour-dialog #tourText[hidden],.tour-dialog #tourNote[hidden]{display:none}
+.guided-layer{position:fixed;inset:0;z-index:220;pointer-events:none;direction:rtl}
+.guided-layer[hidden],.guided-done-wrap[hidden],.guided-spot[hidden]{display:none!important}
+.guided-spot{position:fixed;z-index:220;pointer-events:none;border:3px solid var(--primary);border-radius:13px;box-shadow:0 0 0 9999px rgba(0,0,0,.79),0 0 0 5px rgba(239,170,102,.18)}
+.guided-layer.no-target{background:rgba(0,0,0,.79)}
+.guided-card{position:fixed;z-index:222;box-sizing:border-box;width:min(345px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;pointer-events:auto;border:1px solid var(--primary);border-radius:18px;background:var(--surface-solid);color:var(--text);padding:19px;box-shadow:0 16px 48px rgba(0,0,0,.5)}
+.guided-card h2{font-size:19px;margin:12px 0;color:var(--text)}.guided-card p{font-size:13px;line-height:1.8;color:var(--muted)}
+.guided-meta,.guided-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}.guided-meta{font-size:13px;color:var(--primary)}
+.guided-close{background:transparent;border:0;color:var(--muted);cursor:pointer}
+.guided-progress{height:7px;margin:16px 0;background:var(--surface-raised);border-radius:9px;overflow:hidden}
+.guided-progress span{display:block;height:100%;background:var(--primary);transition:width .24s ease}
+.guided-done-wrap{position:fixed;inset:0;z-index:225;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.78);padding:16px}
+.guided-done{width:min(460px,100%);background:var(--surface-solid);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:25px}
+.guided-done p{color:var(--muted);line-height:1.8}
+@media(max-width:520px){.guided-card{padding:13px}.guided-card h2{font-size:17px}.guided-card p{font-size:12px}.tour-choice .button{width:100%}}
+@media(prefers-reduced-motion:reduce){.guided-progress span,.guided-card,.guided-spot{animation:none!important;transition:none!important}}
+@media print{.guided-layer,.guided-done-wrap{display:none!important}}

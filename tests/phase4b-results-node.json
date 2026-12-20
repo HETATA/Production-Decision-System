@@ -1,0 +1,134 @@
+{
+  "version": "1.16.1",
+  "tests": [
+    {
+      "name": "basic",
+      "expected": 19,
+      "actual": 19,
+      "status": "Optimal",
+      "passed": true,
+      "feasible": true,
+      "issues": [],
+      "metadata": {
+        "days": 3,
+        "integer": false,
+        "variables": 26,
+        "constraints": 17,
+        "integerVariables": 0
+      },
+      "variables": {
+        "x_0_0_0": 1,
+        "x_0_0_1": 1,
+        "i_1_1": 2,
+        "x_1_1_1": 2,
+        "s_0_0": 2,
+        "q_0_0": 1,
+        "q_0_1": 1,
+        "q_1_2": 2
+      }
+    },
+    {
+      "name": "shortage",
+      "expected": -85,
+      "actual": -85,
+      "status": "Optimal",
+      "passed": true,
+      "feasible": true,
+      "issues": [],
+      "metadata": {
+        "days": 3,
+        "integer": false,
+        "variables": 26,
+        "constraints": 17,
+        "integerVariables": 0
+      },
+      "variables": {
+        "x_0_0_0": 1,
+        "i_1_1": 2,
+        "x_1_1_1": 2,
+        "s_0_0": 2,
+        "u_0": 1,
+        "q_0_0": 1,
+        "q_1_2": 2
+      }
+    },
+    {
+      "name": "availability",
+      "expected": 21.7,
+      "actual": 21.7,
+      "status": "Optimal",
+      "passed": true,
+      "feasible": true,
+      "issues": [],
+      "metadata": {
+        "days": 3,
+        "integer": false,
+        "variables": 26,
+        "constraints": 17,
+        "integerVariables": 0
+      },
+      "variables": {
+        "x_0_0_0": 1.6,
+        "x_0_0_1": 0.3999999999999999,
+        "i_1_1": 2,
+        "x_1_1_1": 2,
+        "s_0_0": 0.7999999999999998,
+        "q_0_0": 1.6,
+        "q_0_1": 0.3999999999999999,
+        "q_1_2": 2
+      }
+    },
+    {
+      "name": "integerLP",
+      "expected": 20,
+      "actual": 20,
+      "status": "Optimal",
+      "passed": true,
+      "feasible": true,
+      "issues": [],
+      "metadata": {
+        "days": 3,
+        "integer": false,
+        "variables": 26,
+        "constraints": 17,
+        "integerVariables": 0
+      },
+      "variables": {
+        "x_0_0_0": 1.5,
+        "x_0_0_1": 0.5,
+        "i_1_1": 2,
+        "x_1_1_1": 2,
+        "s_0_0": 1,
+        "q_0_0": 1.5,
+        "q_0_1": 0.5,
+        "q_1_2": 2
+      }
+    },
+    {
+      "name": "integerMILP",
+      "expected": 19,
+      "actual": 19,
+      "status": "Optimal",
+      "passed": true,
+      "feasible": true,
+      "issues": [],
+      "metadata": {
+        "days": 3,
+        "integer": true,
+        "variables": 26,
+        "constraints": 17,
+        "integerVariables": 23
+      },
+      "variables": {
+        "x_0_0_0": 1,
+        "x_0_0_1": 1,
+        "i_1_1": 2,
+        "x_1_1_1": 2,
+        "s_0_0": 2,
+        "q_0_0": 1,
+        "q_0_1": 1,
+        "q_1_2": 2
+      }
+    }
+  ]
+}

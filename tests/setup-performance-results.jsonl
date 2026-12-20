@@ -1,0 +1,3 @@
+{"size":"5x3x7","limit":12,"buildMs":8.132713999999993,"variables":420,"rows":251,"binaries":105,"status":"Optimal","solverMs":6443.219843999999,"feasible":true,"maxViolation":5.684341886080801e-13}
+{"size":"10x5x14","limit":12,"buildMs":24.446349000000005,"variables":1980,"rows":1090,"binaries":700,"status":"Time limit reached","solverMs":12114.226476,"feasible":true,"maxViolation":7.238654120556021e-13}
+{"size":"20x10x28","limit":6,"buildMs":150.811614,"variables":13322,"rows":6800,"binaries":5600,"status":"Time limit reached","solverMs":13221.251558,"feasible":true,"maxViolation":1.2434497875801753e-12}

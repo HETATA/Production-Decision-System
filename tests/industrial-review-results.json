@@ -1,0 +1,236 @@
+[
+  {
+    "name": "full-garment",
+    "integer": false,
+    "setup": false,
+    "status": "Optimal",
+    "objective": 389150.57964782376,
+    "actualProfit": 389150.57964782265,
+    "buildMs": 9.238260000000004,
+    "solveMs": 62.92260299999998,
+    "variables": 531,
+    "rows": 278,
+    "binary": 0,
+    "feasible": true,
+    "maxViolation": 7.275957614183426e-12,
+    "binding": 45,
+    "firstBinding": [
+      "capacity_0_0",
+      "capacity_0_1",
+      "capacity_0_8",
+      "capacity_0_9",
+      "capacity_0_10",
+      "capacity_0_11",
+      "capacity_1_0",
+      "capacity_1_1",
+      "capacity_1_2",
+      "capacity_1_3"
+    ],
+    "lateOrders": 2,
+    "shortOrders": 1
+  },
+  {
+    "name": "full-garment",
+    "integer": true,
+    "setup": false,
+    "status": "Optimal",
+    "objective": 386537.6632755913,
+    "actualProfit": 386537.66327558993,
+    "buildMs": 4.803466999999955,
+    "solveMs": 1518.864732,
+    "variables": 531,
+    "rows": 278,
+    "binary": 0,
+    "feasible": true,
+    "maxViolation": 7.503331289626658e-12,
+    "binding": 0,
+    "firstBinding": [],
+    "lateOrders": 2,
+    "shortOrders": 1
+  },
+  {
+    "name": "full-garment",
+    "integer": true,
+    "setup": true,
+    "status": "Optimal",
+    "objective": 386537.6632755913,
+    "actualProfit": 386537.66327558993,
+    "buildMs": 15.849574000000075,
+    "solveMs": 1403.74404,
+    "variables": 531,
+    "rows": 278,
+    "binary": 0,
+    "feasible": true,
+    "maxViolation": 7.503331289626658e-12,
+    "binding": 0,
+    "firstBinding": [],
+    "lateOrders": 2,
+    "shortOrders": 1
+  },
+  {
+    "name": "manager-conflict",
+    "integer": false,
+    "setup": false,
+    "status": "Optimal",
+    "objective": 22825.31655842729,
+    "actualProfit": 22825.31655842724,
+    "buildMs": 1.6181080000001202,
+    "solveMs": 29.177446000000145,
+    "variables": 68,
+    "rows": 59,
+    "binary": 0,
+    "feasible": true,
+    "maxViolation": 2.0623502905436908e-12,
+    "binding": 6,
+    "firstBinding": [
+      "capacity_0_2",
+      "capacity_0_4",
+      "capacity_0_6",
+      "finished_capacity_0_1",
+      "finished_capacity_0_5",
+      "finished_capacity_1_3"
+    ],
+    "lateOrders": 0,
+    "shortOrders": 1
+  },
+  {
+    "name": "manager-conflict",
+    "integer": true,
+    "setup": false,
+    "status": "Optimal",
+    "objective": 22727.65781679773,
+    "actualProfit": 22727.657816797684,
+    "buildMs": 0.5291070000002946,
+    "solveMs": 78.84119800000008,
+    "variables": 68,
+    "rows": 59,
+    "binary": 0,
+    "feasible": true,
+    "maxViolation": 2.0534685063466895e-12,
+    "binding": 3,
+    "firstBinding": [
+      "finished_capacity_0_1",
+      "finished_capacity_0_5",
+      "finished_capacity_1_3"
+    ],
+    "lateOrders": 0,
+    "shortOrders": 1
+  },
+  {
+    "name": "manager-conflict",
+    "integer": true,
+    "setup": true,
+    "status": "Optimal",
+    "objective": 22277.994760120615,
+    "actualProfit": 22277.994760120568,
+    "buildMs": 0.8777829999999085,
+    "solveMs": 106.59066399999983,
+    "variables": 96,
+    "rows": 87,
+    "binary": 28,
+    "feasible": true,
+    "maxViolation": 2.0605739337042905e-12,
+    "binding": 21,
+    "firstBinding": [
+      "setup_link_0_0_0",
+      "setup_link_1_0_0",
+      "setup_link_1_0_1",
+      "setup_link_1_0_2",
+      "setup_link_0_0_3",
+      "setup_link_0_0_4",
+      "setup_link_1_0_6",
+      "setup_link_0_1_0",
+      "setup_link_1_1_0",
+      "setup_link_0_1_1"
+    ],
+    "lateOrders": 1,
+    "shortOrders": 1
+  },
+  {
+    "change": "material",
+    "status": "Optimal",
+    "actualProfit": 23200.417828713067,
+    "objective": 23200.417828713114,
+    "deltaProfit": 922.4230685924995,
+    "buildMs": 1.1332480000000942,
+    "solveMs": 68.1122089999999,
+    "feasible": true,
+    "changedProductionCells": 1,
+    "productionChanges": [
+      {
+        "day": 6,
+        "product": "C-SHIRT",
+        "machine": "C-M1",
+        "change": 2
+      }
+    ]
+  },
+  {
+    "change": "receipt",
+    "status": "Optimal",
+    "actualProfit": 23198.467828713066,
+    "objective": 23198.467828713114,
+    "deltaProfit": 920.4730685924987,
+    "buildMs": 0.8856550000000425,
+    "solveMs": 69.4946230000005,
+    "feasible": true,
+    "changedProductionCells": 1,
+    "productionChanges": [
+      {
+        "day": 6,
+        "product": "C-SHIRT",
+        "machine": "C-M1",
+        "change": 2
+      }
+    ]
+  },
+  {
+    "change": "machineHours",
+    "status": "Optimal",
+    "actualProfit": 22277.994760120568,
+    "objective": 22277.994760120615,
+    "deltaProfit": 0,
+    "buildMs": 1.032575999999608,
+    "solveMs": 107.0193390000004,
+    "feasible": true,
+    "changedProductionCells": 0,
+    "productionChanges": []
+  },
+  {
+    "change": "order",
+    "status": "Optimal",
+    "actualProfit": 16411.074746662824,
+    "objective": 16411.074746662878,
+    "deltaProfit": -5866.920013457744,
+    "buildMs": 0.7952180000002045,
+    "solveMs": 221.17688100000032,
+    "feasible": true,
+    "changedProductionCells": 4,
+    "productionChanges": [
+      {
+        "day": 4,
+        "product": "C-TEE",
+        "machine": "C-M1",
+        "change": 4.000000000000572
+      },
+      {
+        "day": 3,
+        "product": "C-TEE",
+        "machine": "C-M2",
+        "change": 14
+      },
+      {
+        "day": 6,
+        "product": "C-SHIRT",
+        "machine": "C-M1",
+        "change": -4
+      },
+      {
+        "day": 5,
+        "product": "C-SHIRT",
+        "machine": "C-M2",
+        "change": -10.000000000000542
+      }
+    ]
+  }
+]

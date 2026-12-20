@@ -1,0 +1,46 @@
+/* Reporting only; local A4 print, retains all existing application styling. */
+#view-reports .report-document{direction:rtl;background:white;color:#172439;border:1px solid #e3e9f0;border-radius:18px;padding:24px;margin:20px 0;max-width:100%;font-size:12px;line-height:1.65}
+.report-cover{padding:10px 14px 22px;border-bottom:3px solid #2176d2;margin-bottom:16px}
+.report-eyebrow{font-size:10px;letter-spacing:1.4px;color:#477eaa}
+.report-cover h1{font-size:28px;color:#12385f;margin:8px 0}.report-cover h2{font-size:18px;margin:5px 0}
+.report-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:15px 0}.report-meta span{background:#f1f6fc;padding:5px 10px;border-radius:8px}
+.report-unapproved{display:inline-block;padding:8px 12px;color:#8a5500;background:#fff3d5;border:1px solid #eacb83;border-radius:8px}
+.report-section{margin:20px 0 28px;break-inside:auto}.report-section h2{font-size:17px;color:#154a81;border-bottom:1px solid #bad2e7;padding:5px 0 9px;break-after:avoid}
+.report-section h3{font-size:13px;color:#1e476d;break-after:avoid;margin:14px 0 8px}.report-section p{margin:7px 0}
+.report-table{width:100%;border-collapse:collapse;table-layout:auto;font-size:10px;direction:rtl}.report-table th,.report-table td{border:1px solid #dce4ee;padding:6px 7px;text-align:right;vertical-align:top;overflow-wrap:anywhere}.report-table th{background:#eaf2fc;color:#163e64}.report-table tbody tr:nth-child(even){background:#f8fbfe}.report-table tr{break-inside:avoid}
+.report-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.report-metrics>div{background:#f4f8fd;border:1px solid #e1eaf5;border-radius:9px;padding:9px;break-inside:avoid}.report-metrics small{display:block;color:#48607e}.report-metrics strong{font-size:16px;color:#133b5f}
+.report-alert{border-right:4px solid #e8ad3c;padding-right:12px}.report-alert li{margin:6px 0}.report-note{background:#f4f8fd;padding:8px;border-radius:6px}
+.report-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.report-figures figure{margin:0;padding:10px;border:1px solid #e1eaf5;border-radius:10px;break-inside:avoid;min-width:0}.report-figures figure:nth-child(3){grid-column:1/-1}.report-figures figcaption{font-weight:700;margin-bottom:6px}.report-figures svg{display:block;width:100%;height:auto;max-height:270px}.report-figures .viz-legend{display:flex;flex-wrap:wrap;gap:7px}.report-figures .viz-legend span{font-size:9px}.report-figures .viz-hint{font-size:10px}
+@media print{
+ @page{size:A4 portrait;margin:13mm 11mm}
+ html,body{margin:0!important;padding:0!important;background:white!important;color:#172439!important}
+ body *{visibility:hidden!important}
+ #reportPrintable,#reportPrintable *{visibility:visible!important}
+ #reportPrintable{display:block!important;position:absolute!important;top:0;right:0;left:0;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;direction:rtl!important;color:#172439!important;background:white!important;font-size:9pt!important}
+ #reportPrintable .report-section{margin:14px 0 20px}
+ #reportPrintable .report-cover{break-after:avoid}
+ #reportPrintable .report-charts{break-before:page}
+ #reportPrintable .report-inputs{break-before:page}
+ #reportPrintable .report-table{font-size:7pt}
+ #reportPrintable .report-table th,#reportPrintable .report-table td{padding:3px 4px}
+ #reportPrintable .report-figures{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #reportPrintable .report-figures svg{max-height:240px}
+ #reportPrintable .viz-bar,#reportPrintable .viz-line,#reportPrintable .viz-dot{animation:none!important;transition:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}
+ #reportPrintable *{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+}
+@media (max-width:700px){#view-reports .report-document{padding:12px}.report-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.report-figures{grid-template-columns:1fr}.report-figures figure:nth-child(3){grid-column:auto}.report-table{font-size:9px}}
+@media (prefers-reduced-motion:reduce){#reportPrintable *{animation:none!important;transition:none!important}}
+/* Use normal document flow for multipage printing; no absolutely positioned long report. */
+@media print {
+ body * { visibility:visible!important; }
+ .sidebar,.topbar,.main-footer,.page-heading,.report-controls,.toast,.modal-backdrop,.mobile-scrim { display:none!important; }
+ .main-area {margin:0!important;display:block!important;min-height:0!important;width:100%!important;}
+ .content-wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;display:block!important;}
+ .view-panel,.view-panel.active {display:none!important;}
+ #view-reports,#view-reports.active{display:block!important;animation:none!important;margin:0!important;padding:0!important;}
+ #reportPrintable{position:static!important;top:auto!important;right:auto!important;left:auto!important;width:100%!important;}
+ #reportPrintable .report-table thead{display:table-header-group}
+ #reportPrintable .report-table tfoot{display:table-footer-group}
+}
+/* The app's .nav-item display rule must not override hidden nav controls. */
+.nav-item[hidden]{display:none!important}

@@ -1,0 +1,10 @@
+{
+  "status": "Optimal",
+  "objective": 181881.06442340757,
+  "feasible": true,
+  "issues": [],
+  "missingCount": 32,
+  "variables": 768,
+  "constraints": 430,
+  "mode": "hypothetical test-only values NOT real factory inputs"
+}

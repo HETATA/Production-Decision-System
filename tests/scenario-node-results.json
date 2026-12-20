@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "change": "material",
+      "status": "Optimal",
+      "profit": -33,
+      "objective": -33,
+      "maxViolation": 0,
+      "baseProfit": 19,
+      "delta": -52,
+      "binding": 4
+    },
+    {
+      "change": "receipt",
+      "status": "Optimal",
+      "profit": 19,
+      "objective": 19,
+      "maxViolation": 0,
+      "baseProfit": 19,
+      "delta": 0,
+      "binding": 4
+    },
+    {
+      "change": "machineHours",
+      "status": "Optimal",
+      "profit": 18,
+      "objective": 18,
+      "maxViolation": 0,
+      "baseProfit": 19,
+      "delta": -1,
+      "binding": 4
+    },
+    {
+      "change": "order",
+      "status": "Optimal",
+      "profit": 15,
+      "objective": 15,
+      "maxViolation": 0,
+      "baseProfit": 19,
+      "delta": -4,
+      "binding": 4
+    }
+  ]
+}

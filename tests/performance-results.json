@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-12-20T01:38:51.822Z",
+  "benchmarkTimeLimitSeconds": 30,
+  "cases": [
+    {
+      "size": "5x3x7",
+      "kind": "LP",
+      "seed": 20261220,
+      "timeLimitSeconds": 30,
+      "variables": 315,
+      "integerVariables": 0,
+      "constraints": 146,
+      "lpBytes": 25492,
+      "buildMs": 6.15,
+      "status": "Optimal",
+      "solverMs": 41.31,
+      "workerStartupMs": 308.19,
+      "objective": 12328.438435762073,
+      "audit": {
+        "feasible": true,
+        "maxViolation": 4.4497738826976274e-13,
+        "issues": [],
+        "objective": 12328.438435762064
+      },
+      "exitCode": 0
+    },
+    {
+      "size": "5x3x7",
+      "kind": "MILP",
+      "seed": 20261220,
+      "timeLimitSeconds": 30,
+      "variables": 315,
+      "integerVariables": 245,
+      "constraints": 146,
+      "lpBytes": 27218,
+      "buildMs": 4.88,
+      "status": "Optimal",
+      "solverMs": 112.46,
+      "workerStartupMs": 213.07,
+      "objective": 12328.428270482114,
+      "audit": {
+        "feasible": true,
+        "maxViolation": 6.874500968478969e-13,
+        "issues": [],
+        "objective": 12328.428270482105
+      },
+      "exitCode": 0
+    },
+    {
+      "size": "10x5x14",
+      "kind": "LP",
+      "seed": 20261220,
+      "timeLimitSeconds": 30,
+      "variables": 1280,
+      "integerVariables": 0,
+      "constraints": 390,
+      "lpBytes": 127217,
+      "buildMs": 16.6,
+      "status": "Optimal",
+      "solverMs": 99.72,
+      "workerStartupMs": 121.7,
+      "objective": 26096.14634073691,
+      "audit": {
+        "feasible": true,
+        "maxViolation": 4.2676973066591017e-13,
+        "issues": [],
+        "objective": 26096.146340736886
+      },
+      "exitCode": 0
+    },
+    {
+      "size": "10x5x14",
+      "kind": "MILP",
+      "seed": 20261220,
+      "timeLimitSeconds": 30,
+      "variables": 1280,
+      "integerVariables": 1140,
+      "constraints": 390,
+      "lpBytes": 136091,
+      "buildMs": 17.71,
+      "status": "Optimal",
+      "solverMs": 446.9,
+      "workerStartupMs": 123.84,
+      "objective": 26096.112068323,
+      "audit": {
+        "feasible": true,
+        "maxViolation": 9.765521724602877e-13,
+        "issues": [],
+        "objective": 26096.11206832298
+      },
+      "exitCode": 0
+    },
+    {
+      "size": "20x10x28",
+      "kind": "LP",
+      "seed": 20261220,
+      "timeLimitSeconds": 30,
+      "variables": 7722,
+      "integerVariables": 0,
+      "constraints": 1200,
+      "lpBytes": 905304,
+      "buildMs": 72.97,
+      "status": "Optimal",
+      "solverMs": 223.74,
+      "workerStartupMs": 122.44,
+      "objective": 56810.17981320605,
+      "audit": {
+        "feasible": true,
+        "maxViolation": 5.10702591327572e-13,
+        "issues": [],
+        "objective": 56810.17981320603
+      },
+      "exitCode": 0
+    },
+    {
+      "size": "20x10x28",
+      "kind": "MILP",
+      "seed": 20261220,
+      "timeLimitSeconds": 30,
+      "variables": 7722,
+      "integerVariables": 7442,
+      "constraints": 1200,
+      "lpBytes": 970813,
+      "buildMs": null,
+      "solverMs": null,
+      "status": "NO_RESULT_BEFORE_EXTERNAL_TIMEOUT",
+      "audit": null,
+      "objective": null,
+      "observation": "تجربتان فعليتان؛ لم يصل رد من Solver ضمن المهلة الخارجية للتنفيذ، وأُوقفت العملية قسريًا. لا يوجد حل أو فحص قيود يمكن إثباته."
+    }
+  ],
+  "note": "Node.js v22.16.0؛ 5 حالات أعادت نتائج Solver؛ الحجم الأقصى MILP لم يُرجع حلًا ضمن المهلة الخارجية، ولا يُحسب نجاحًا."
+}

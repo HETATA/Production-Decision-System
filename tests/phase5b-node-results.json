@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "HiGHS reference solution validated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Saved one result",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "No model matrix, LP or coefficient object",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Contains snapshot values, slack and real/modeled economics",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Restored model and audit from snapshot, no solving",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Tampered value rejected by re-audit",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "20-record limit enforced",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Deletion removes one run only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "v3 JSON backup self-validates",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Backup retains one result",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "v2 JSON imported without runs",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "v1 JSON imported without runs",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Changed backup rejected by checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Backup with over 20 results rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Clear history does not touch factory data",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "sizeBytes": 3813,
+  "backupBytes": 14479,
+  "solver": "1.16.1"
+}

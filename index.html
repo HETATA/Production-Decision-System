@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="نظام الذكاء التشغيلي والتحسين الرياضي للمصانع">
+  <title>مصنع | نظام الذكاء التشغيلي</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/welcome.css">
+  <link rel="stylesheet" href="assets/css/onboarding.css">
+  <link rel="stylesheet" href="assets/css/reports.css">
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 20V6.5L12 3l8 3.5V20M2.5 20h19M8 8h2m4 0h2M8 12h2m4 0h2M10 20v-4h4v4"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9L12 3Z"/><path d="m3.8 7.7 8.2 4.4 8.2-4.4M12 12.1V21M8 5.1l8.3 4.5"/></symbol>
+    <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="m19.4 13.5 1.1.8-1.5 2.6-1.3-.5a7.7 7.7 0 0 1-1.7 1l-.2 1.4h-3l-.3-1.4a7.7 7.7 0 0 1-1.8-1l-1.2.5L8 14.3l1.1-.8a7.2 7.2 0 0 1 0-2l-1.1-.8 1.5-2.6 1.2.5a7.7 7.7 0 0 1 1.8-1l.3-1.4h3l.2 1.4a7.7 7.7 0 0 1 1.7 1l1.3-.5 1.5 2.6-1.1.8a7.2 7.2 0 0 1 0 2Z" transform="translate(-1.2 -0.8)"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5.5V4a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 4v1.5M8.5 11h7m-7 4h7"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.2 18a9 9 0 1 1 15.6 0M12 13l4.5-4.5M7 18h10"/><circle cx="12" cy="13" r="1.2"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h7m4 0h5M4 12h3m4 0h9M4 18h9m4 0h3"/><circle cx="13" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4m0 16h17M8 16l4-5 3 2 5-7"/><path d="M16.5 6H20v3.5"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M6 7v6a6 6 0 0 0 6 6h4M8 5h8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 20V5a1.5 1.5 0 0 1 2-1.5Z"/><path d="M14 3.5V8h4m-10 5h8m-8 4h8"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19 13.5 1.1.7-1.4 2.5-1.3-.5a7.5 7.5 0 0 1-1.6.9l-.2 1.4h-3l-.3-1.4a7.5 7.5 0 0 1-1.6-.9l-1.3.5L8 14.2l1.1-.7a7 7 0 0 1 0-2L8 10.8l1.4-2.5 1.3.5a7.5 7.5 0 0 1 1.6-.9l.3-1.4h3l.2 1.4a7.5 7.5 0 0 1 1.6.9l1.3-.5 1.4 2.5-1.1.7a7 7 0 0 1 0 2Z" transform="translate(-1 -0.5)"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Zm7 13 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.5 1.8c-1.1 1-2 1.3-2 3m0 3h.01"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="m3 3 18 18M8.5 8.5a8 8 0 0 1 11 2M5 12a11 11 0 0 1 3-2m-1 6a6 6 0 0 1 8.5 0M12 20h.01"/></symbol>
+  </svg>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
+      <div class="brand-lockup">
+        <div class="brand-mark"><svg><use href="#i-layers"></use></svg></div>
+        <div class="brand-copy"><strong>مصنع</strong><span>ذكاء تشغيلي للمصانع</span></div>
+        <button class="icon-button sidebar-close" id="sidebarClose" aria-label="إغلاق القائمة"><svg><use href="#i-close"></use></svg></button>
+      </div>
+
+      <div class="workspace-switcher">
+        <div class="workspace-avatar">FD</div>
+        <div class="workspace-copy"><span>مساحة العمل</span><strong>مصنعي</strong><span id="globalDemoBadge" class="full-demo-badge" hidden>تجريبي</span></div>
+        <span class="switcher-dot"></span>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <div class="nav-group">
+          <p class="nav-caption">الرئيسية</p>
+          <button class="nav-item active" data-view="welcome"><svg><use href="#i-spark"></use></svg><span>الرئيسية</span></button>
+          <button class="nav-item" data-view="dashboard"><svg><use href="#i-grid"></use></svg><span>لوحة التحكم</span></button>
+          <button class="nav-item" data-view="factory"><svg><use href="#i-building"></use></svg><span>تعريف المصنع</span></button>
+        </div>
+        <div class="nav-group">
+          <p class="nav-caption">بيانات المصنع</p>
+          <button class="nav-item" data-view="products"><svg><use href="#i-box"></use></svg><span>المنتجات</span></button>
+          <button class="nav-item" data-view="machines"><svg><use href="#i-cog"></use></svg><span>الماكينات</span></button>
+          <button class="nav-item" data-view="materials"><svg><use href="#i-layers"></use></svg><span>الخامات</span></button>
+          <button class="nav-item" data-view="orders"><svg><use href="#i-clipboard"></use></svg><span>طلبات العملاء</span></button>
+        </div>
+        <div class="nav-group">
+          <p class="nav-caption">بيانات التخطيط الإضافية</p>
+          <button class="nav-item" data-view="material_receipts"><svg><use href="#i-layers"></use></svg><span>التوريدات المستقبلية</span></button>
+          <button class="nav-item" data-view="finished_goods_opening_stock"><svg><use href="#i-box"></use></svg><span>مخزون المنتج النهائي</span></button>
+          <button class="nav-item" data-view="product_machine_options"><svg><use href="#i-cog"></use></svg><span>زمن/طاقة المنتج والماكينة</span></button>
+          <button class="nav-item" data-view="machine_capacity_overrides"><svg><use href="#i-gauge"></use></svg><span>ساعات الماكينات حسب اليوم</span></button>
+        </div>
+        <div class="nav-group">
+          <p class="nav-caption">التخطيط</p>
+          <button class="nav-item" hidden aria-hidden="true" data-view="capacity"><svg><use href="#i-gauge"></use></svg><span>الطاقة الإنتاجية</span><small>قريبًا</small></button>
+          <button class="nav-item" hidden aria-hidden="true" data-view="constraints"><svg><use href="#i-sliders"></use></svg><span>القيود</span><small>قريبًا</small></button>
+          <button class="nav-item" hidden aria-hidden="true" data-view="objectives"><svg><use href="#i-chart"></use></svg><span>أهداف التحسين</span><small>قريبًا</small></button>
+        </div>
+        <div class="nav-group">
+          <p class="nav-caption">المخرجات</p>
+          <button class="nav-item" data-view="production"><svg><use href="#i-file"></use></svg><span>خطة الإنتاج</span><small>HiGHS</small></button>
+          <button class="nav-item" data-view="scenarios"><svg><use href="#i-branch"></use></svg><span>السيناريوهات</span><small>MVP</small></button>
+          <button class="nav-item" data-view="performance"><svg><use href="#i-gauge"></use></svg><span>اختبارات الأداء</span></button>
+          <button class="nav-item" data-view="reports"><svg><use href="#i-chart"></use></svg><span>التقارير</span></button>
+        </div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="settings"><svg><use href="#i-settings"></use></svg><span>الإعدادات</span></button>
+        <div class="sidebar-note"><span class="note-icon"><svg><use href="#i-wifi-off"></use></svg></span><div><strong>يعمل دون إنترنت</strong><small>بياناتك على جهازك</small></div><span class="online-dot"></span></div>
+        <div class="sidebar-footer">نسخة تجريبية MVP</div>
+      </div>
+    </aside>
+
+    <div class="mobile-scrim" id="mobileScrim"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="icon-button menu-button" id="menuButton" aria-label="فتح القائمة"><svg><use href="#i-menu"></use></svg></button>
+          <div class="breadcrumb"><span>مساحة العمل</span><svg><use href="#i-chevron"></use></svg><strong id="breadcrumbCurrent">الرئيسية</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="offline-pill"><span></span> يعمل محليًا</div>
+          <button class="help-button" id="helpButton"><svg><use href="#i-help"></use></svg><span>مساعدة</span></button>
+          <div class="profile-chip"><span class="profile-avatar">م</span><span class="profile-name">المستخدم</span></div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="view-panel active" id="view-welcome" data-title="الرئيسية" aria-labelledby="welcomeTitle">
+          <header class="home-hero">
+            <div class="home-hero-copy"><span class="home-eyebrow">مرحبًا بك · أداة تخطيط محلية</span>
+              <h1 id="welcomeTitle">نظام دعم قرار <span>تخطيط الإنتاج</span></h1>
+              <p>يحسب بنموذج رياضي أفضل خطة إنتاج لمصنعك ضمن طاقة الماكينات والخامات ومواعيد الطلبات، ويشرح ما الذي يحدّ الخطة، ويتيح تجربة «ماذا لو» قبل اتخاذ القرار.</p>
+              <div class="home-actions"><button type="button" class="button button-primary" data-go="products">ابدأ بإدخال بياناتك <svg><use href="#i-arrow"></use></svg></button><button type="button" class="button button-secondary" data-go="production">انتقل إلى خطة الإنتاج</button></div>
+            </div>
+            <div class="home-hero-art" aria-hidden="true"><svg viewBox="0 0 300 242"><defs><linearGradient id="home-grad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#57a9ff"/><stop offset="1" stop-color="#0c5dc1"/></linearGradient></defs><rect x="29" y="38" width="242" height="166" rx="25" fill="#ffffff" stroke="#dceafb"/><rect x="47" y="57" width="206" height="34" rx="10" fill="#eaf3ff"/><rect x="59" y="69" width="88" height="10" rx="5" fill="#96c7ff"/><rect x="48" y="110" width="53" height="70" rx="11" fill="#eaf3ff"/><rect x="111" y="130" width="53" height="50" rx="11" fill="#cce5ff"/><rect x="174" y="100" width="53" height="80" rx="11" fill="url(#home-grad)"/><path d="M56 150 132 125 194 87 242 100" fill="none" stroke="#0c79da" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="194" cy="87" r="6" fill="#fff" stroke="#0c79da" stroke-width="3"/><circle cx="242" cy="100" r="6" fill="#fff" stroke="#0c79da" stroke-width="3"/></svg></div>
+          </header>
+
+          <section class="home-section" aria-labelledby="homeValue"><div class="home-section-head"><span class="home-eyebrow">الوظائف الرئيسية</span><h2 id="homeValue">ماذا يقدّم لمصنعك؟</h2></div>
+            <div class="home-card-grid">
+              <article class="home-feature"><span class="home-feature-icon"><svg><use href="#i-clipboard"></use></svg></span><h3>خطة إنتاج يومية</h3><p>الكميات المقترحة لكل ماكينة ومنتج على مدار أيام الخطة.</p></article>
+              <article class="home-feature"><span class="home-feature-icon"><svg><use href="#i-file"></use></svg></span><h3>طلبات العملاء</h3><p>جدول التسليم، والكميات غير المسلّمة، وأيام التأخير.</p></article>
+              <article class="home-feature"><span class="home-feature-icon"><svg><use href="#i-layers"></use></svg></span><h3>مخزون الخامات</h3><p>متابعة الرصيد المتوقع لكل خامة يوميًا في فترة التخطيط.</p></article>
+              <article class="home-feature"><span class="home-feature-icon"><svg><use href="#i-sliders"></use></svg></span><h3>القيود الملزمة</h3><p>شرح عربي لقيود Binding التي تصل إلى حدودها ضمن الحل.</p></article>
+              <article class="home-feature"><span class="home-feature-icon"><svg><use href="#i-branch"></use></svg></span><h3>سيناريوهات «ماذا لو»</h3><p>جرّب تغيير خامة أو توريد أو ساعات ماكينة أو كمية طلب.</p></article>
+              <article class="home-feature"><span class="home-feature-icon"><svg><use href="#i-chart"></use></svg></span><h3>رسوم وتقارير</h3><p>رسوم بيانية ونسخة تقرير A4 يمكن حفظها PDF عبر المتصفح.</p></article>
+            </div>
+          </section>
+
+          <section class="home-section" aria-labelledby="homeSteps"><div class="home-section-head"><span class="home-eyebrow">مسار العمل</span><h2 id="homeSteps">كيف تستخدمه في 5 خطوات؟</h2></div>
+            <ol class="home-steps">
+              <li><span class="home-step-num">01</span><div><strong>أدخل بياناتك</strong><p>المنتجات والماكينات والخامات وطلبات العملاء، ثم بيانات التخطيط الإضافية عند الحاجة.</p></div><div class="home-step-links"><button type="button" class="button button-secondary" data-go="products">المنتجات</button><button type="button" class="button button-secondary" data-go="machines">الماكينات</button><button type="button" class="button button-secondary" data-go="materials">الخامات</button><button type="button" class="button button-secondary" data-go="orders">الطلبات</button></div></li>
+              <li><span class="home-step-num">02</span><div><strong>افحص جاهزية البيانات</strong><p>راجع الحقول الناقصة والعلاقات قبل حساب الخطة.</p></div><button type="button" class="button button-secondary" data-go="production" data-welcome-check="true">افحص الجاهزية</button></li>
+              <li><span class="home-step-num">03</span><div><strong>شغّل الخطة</strong><p>حدد الأفق واختر LP أو MILP ثم شغّل HiGHS.</p></div><button type="button" class="button button-secondary" data-go="production">خطة الإنتاج</button></li>
+              <li><span class="home-step-num">04</span><div><strong>راجع النتائج والقيود</strong><p>اطّلع على أرقام التشغيل والطلبات والخامات وشرح Binding.</p></div><button type="button" class="button button-secondary" data-go="production">عرض النتائج</button></li>
+              <li><span class="home-step-num">05</span><div><strong>جرّب سيناريو وأنشئ التقرير</strong><p>قارن أثر تغيير أحد المدخلات، ثم اطبع التقرير.</p></div><div class="home-step-links"><button type="button" class="button button-secondary" data-go="scenarios">السيناريوهات</button><button type="button" class="button button-secondary" data-go="reports">التقارير</button></div></li>
+            </ol>
+          </section>
+
+          <section class="home-panel journey-card" aria-labelledby="journeyTitle"><span class="home-eyebrow">خطوة بخطوة</span><h2 id="journeyTitle">رحلتك</h2><p>مستوى الاكتمال محسوب من سجلات هذا المتصفح. فحص الجاهزية لا يُعتبر ناجحًا إلا بعد التحقق منه.</p><div class="journey-progress" role="progressbar" aria-label="تقدم رحلة الاستخدام" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="journeyBar"><span id="journeyProgressFill"></span></div><p id="journeyProgressText" role="status">جارٍ قراءة البيانات…</p><ol class="journey-steps" id="journeySteps"></ol><button type="button" class="button button-primary" id="journeyNextButton">انتقل للخطوة التالية</button><button type="button" class="button button-secondary" id="restartTourHome">إعادة الجولة</button></section>
+
+          <div class="home-two-col">
+            <section class="home-panel" aria-labelledby="homeQuick"><span class="home-eyebrow">ابدأ سريعًا</span><h2 id="homeQuick">تريد استكشاف النظام ببيانات مثال؟</h2><p>يمكنك تجربة مصنع افتراضي من الإعدادات، لكن فتح الإعدادات وحده لا يحمّل أي بيانات.</p><button type="button" class="button button-primary" data-go="settings">جرّب مصنعًا تجريبيًا</button><p class="home-caution"><strong>تنبيه:</strong> تحميل المصنع التجريبي يستبدل بياناتك الحالية؛ صدّر نسخة JSON احتياطية وتأكد من حفظها قبل الموافقة.</p></section>
+            <section class="home-panel" aria-labelledby="homeNow"><span class="home-eyebrow">ملخص مباشر · قراءة فقط</span><h2 id="homeNow">حالة بياناتك الآن</h2>
+              <div class="home-count-grid" aria-live="polite"><div><strong id="homeCountProducts">—</strong><span>منتجات</span></div><div><strong id="homeCountMachines">—</strong><span>ماكينات</span></div><div><strong id="homeCountMaterials">—</strong><span>خامات</span></div><div><strong id="homeCountOrders">—</strong><span>طلبات</span></div><div><strong id="homeCountRuns">—</strong><span>خطط محفوظة</span></div></div>
+              <p id="homeNextStep" class="home-next" role="status" aria-live="polite">جارٍ قراءة بياناتك المحلية…</p>
+            </section>
+          </div>
+
+          <div class="home-two-col home-bottom">
+            <section class="home-panel" aria-labelledby="homeLimits"><span class="home-eyebrow">نطاق الاستخدام</span><h2 id="homeLimits">متى يناسبك وما حدوده؟</h2><p>يناسب التخطيط والتجربة والتحليل. يعمل لمصنع واحد، وتُعامل الماكينات كبدائل لإنتاج المنتج كاملًا وليست مراحل تصنيع متتابعة. لا يتتبع الإنتاج تحت التشغيل (WIP)، ولا يتصل تلقائيًا بأنظمة المصنع؛ الإدخال يدوي. قد يبطؤ MILP مع زمن الإعداد عند كبر الحجم.</p><p class="home-note"><strong>النتائج «خطة محسوبة غير معتمدة»</strong> وتحتاج مراجعة مهندس الإنتاج قبل التنفيذ.</p></section>
+            <section class="home-panel" aria-labelledby="homePrivacy"><span class="home-eyebrow">الخصوصية</span><h2 id="homePrivacy">بياناتك تبقى على جهازك</h2><p>يعمل النظام دون اتصال بالإنترنت، وتُحفظ البيانات محليًا داخل متصفحك باستخدام IndexedDB. يُنصح بتصدير نسخة JSON احتياطية دوريًا، خاصة قبل استبدال البيانات أو تغيير ملفات التطبيق.</p><button type="button" class="button button-secondary" data-go="settings">الإعدادات</button></section>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-dashboard" data-title="نظرة عامة">
+          <div class="page-heading heading-dashboard">
+            <div><div class="eyebrow"><span class="eyebrow-dot"></span> مساحة العمل الخاصة بك</div><h1>كل شيء يبدأ <span>بصورة واضحة.</span></h1><p>جهّز بيانات مصنعك، وتابع تقدم بناء منظومة الذكاء التشغيلي خطوة بخطوة.</p></div>
+            <button class="button button-primary" data-go="factory"><svg><use href="#i-building"></use></svg> ابدأ إعداد المصنع</button>
+          </div>
+
+          <div class="welcome-banner">
+            <div class="welcome-content"><div class="banner-kicker"><svg><use href="#i-spark"></use></svg> مرحبًا بك في مصنع</div><h2>حوّل بيانات التشغيل إلى قرارات أوضح.</h2><p>ابدأ بتعريف المصنع. سنبني بقية الوحدات تدريجيًا حول طريقة عمله وموارده واحتياجاته.</p><button class="text-button" data-go="factory">إعداد المصنع <svg><use href="#i-arrow"></use></svg></button></div>
+            <div class="banner-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-core"><svg><use href="#i-layers"></use></svg></div><span class="art-node node-one"></span><span class="art-node node-two"></span><span class="art-node node-three"></span><span class="art-line line-one"></span><span class="art-line line-two"></span></div>
+          </div>
+
+          <div class="section-heading"><div><h2>ملخص مساحة العمل</h2><p>تتحدث الأعداد تلقائيًا مع حفظ بيانات المصنع.</p></div><span class="section-tag" id="dashboardDataStatus">لا توجد بيانات بعد</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon blue"><svg><use href="#i-building"></use></svg></span><span class="stat-label">المصانع</span></div><div class="stat-value">0</div><div class="stat-foot">لم تتم إضافة مصنع بعد</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon violet"><svg><use href="#i-box"></use></svg></span><span class="stat-label">المنتجات</span></div><div class="stat-value" id="dashboardProducts">0</div><div class="stat-foot">المنتجات المسجلة</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon mint"><svg><use href="#i-cog"></use></svg></span><span class="stat-label">الماكينات</span></div><div class="stat-value" id="dashboardMachines">0</div><div class="stat-foot">الماكينات المسجلة</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon amber"><svg><use href="#i-clipboard"></use></svg></span><span class="stat-label">الطلبات</span></div><div class="stat-value" id="dashboardOrders">0</div><div class="stat-foot">طلبات العملاء المسجلة</div></article>
+          </div>
+
+          <div class="dashboard-columns">
+            <section class="surface-card progress-card"><div class="card-heading"><div><h2>رحلة إعداد النظام</h2><p>خطوات بناء مساحة العمل الخاصة بمصنعك.</p></div><span class="progress-count">0 من 4</span></div><div class="progress-track"><span style="width:0%"></span></div><div class="step-list">
+              <div class="step-row current"><span class="step-number">1</span><div class="step-copy"><strong>تعريف المصنع</strong><small>حدد طبيعة المصنع ومعلوماته الأساسية.</small></div><button class="step-action" data-go="factory">ابدأ <svg><use href="#i-arrow"></use></svg></button></div>
+              <div class="step-row"><span class="step-number">2</span><div class="step-copy"><strong>إدخال بيانات التشغيل</strong><small>المنتجات والماكينات والخامات والطلبات.</small></div><span class="step-state">المرحلة التالية</span></div>
+              <div class="step-row"><span class="step-number">3</span><div class="step-copy"><strong>تحديد القيود والأهداف</strong><small>تعريف حدود الموارد وأولويات المصنع.</small></div><span class="step-state">لاحقًا</span></div>
+              <div class="step-row"><span class="step-number">4</span><div class="step-copy"><strong>تخطيط الإنتاج</strong><small>تشغيل محرك التحسين بعد اكتمال البيانات.</small></div><span class="step-state">لاحقًا</span></div>
+            </div></section>
+
+            <section class="surface-card status-card"><div class="card-heading"><div><h2>حالة النظام</h2><p>بيئة التشغيل الحالية.</p></div><span class="status-indicator"><i></i> محلي</span></div><div class="status-list"><div class="status-row"><span class="status-symbol"><svg><use href="#i-wifi-off"></use></svg></span><div><strong>الاتصال</strong><small>لا يحتاج إلى إنترنت</small></div><span class="status-value good">مستقل</span></div><div class="status-row"><span class="status-symbol"><svg><use href="#i-grid"></use></svg></span><div><strong>المتصفح الأساسي</strong><small>Brave</small></div><span class="status-value good">معتمد</span></div><div class="status-row"><span class="status-symbol"><svg><use href="#i-layers"></use></svg></span><div><strong>محرك التحسين</strong><small>HiGHS.js 1.16.1</small></div><span class="status-value neutral">متاح</span></div></div><div class="status-footnote">يعمل محرك الحساب محليًا عند تشغيل خطة إنتاج، دون اتصال بالإنترنت.</div></section>
+          </div>
+
+          <div class="bottom-note"><span class="note-spark"><svg><use href="#i-spark"></use></svg></span><div><strong>بيانات واضحة قبل أي قرار.</strong><p>يمكنك الآن إدارة بيانات المصنع والتوريدات والمخزون وأزمنة أزواج المنتج/الماكينة. تشغيل الحساب متاح من صفحة خطة الإنتاج بعد إدخال البيانات وفحصها.</p></div><span class="note-version">نسخة تجريبية MVP</span></div>
+        </section>
+
+        <section class="view-panel" id="view-data-manager" data-title="بيانات المصنع">
+          <div class="page-heading data-page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-dot"></span> بيانات المصنع</div><h1 id="dataPageTitle">المنتجات</h1><p id="dataPageDescription">إدارة بيانات المصنع.</p></div>
+            <div class="data-heading-actions"><button class="button button-secondary" id="validateDataButton">فحص جاهزية البيانات</button><button class="button button-primary" id="addRecordButton">+ إضافة سجل</button></div>
+          </div>
+          <div class="data-info-strip"><span class="data-info-icon"><svg><use href="#i-check"></use></svg></span><div><strong>حفظ تلقائي على هذا الجهاز</strong><small>تُحفظ تعديلات بيانات المصنع في IndexedDB؛ الخطط تُحفظ فقط عند الضغط على «حفظ الخطة الحالية»، والبيانات التشغيلية تحفظ تلقائيًا.</small></div><span class="record-count" id="recordCount">0 سجل</span></div>
+          <section class="surface-card data-utility-toolbar" aria-label="أدوات بيانات المصنع">
+            <div class="utility-copy"><strong>أدوات البيانات والنسخ الاحتياطي</strong><small>حمّل بيانات تجريبية، أو احفظ نسخة احتياطية، أو استعد نسخة سابقة.</small></div>
+            <div class="utility-actions">
+              <button class="button button-secondary" id="loadDemoDataButton" type="button">تحميل بيانات مصنع الملابس التجريبية</button>
+              <button class="button button-secondary" id="backupPreviewButton" type="button">معاينة حجم النسخة</button>
+              <button class="button button-secondary" id="verifyBackupButton" type="button">فحص ملف JSON دون استبدال</button>
+              <input type="file" id="verifyBackupInput" accept=".json,application/json" hidden>
+              <button class="button button-secondary" id="exportBackupButton" type="button">تصدير JSON</button><small id="backupSizeEstimate" class="plan-disclaimer">اضغط «معاينة حجم النسخة» لمعرفة الحجم بالبايت.</small>
+              <button class="button button-secondary" id="importBackupButton" type="button">استيراد JSON</button>
+              <button class="button button-danger" id="clearAllDataButton" type="button">مسح كل البيانات</button>
+              <input id="importBackupInput" type="file" accept=".json,application/json" hidden>
+            </div>
+          </section>
+          <section class="surface-card data-table-card">
+            <div class="data-toolbar"><div class="search-box"><svg><use href="#i-search"></use></svg><input id="recordSearch" type="search" placeholder="ابحث في السجلات..." autocomplete="off"></div><div class="sort-controls"><label for="sortField">ترتيب حسب</label><select id="sortField"></select><button class="button button-secondary sort-direction" id="sortDirection">تصاعدي ↑</button></div></div>
+            <div class="table-meta"><span id="recordResultCount">عرض 0 من 0</span><span>يمكنك الإضافة والتعديل والحذف والبحث والفرز.</span></div>
+            <div class="data-table-wrap" id="recordTableWrap" hidden><table class="data-table"><thead id="recordTableHead"></thead><tbody id="recordTableBody"></tbody></table></div>
+            <div class="data-empty" id="recordEmpty"><div class="empty-mark"><svg><use href="#i-box"></use></svg></div><strong>لا توجد سجلات في هذه القائمة</strong><p>ابدأ بإضافة أول سجل. ستظهر بياناتك هنا بعد حفظها.</p><button class="button button-primary" type="button" onclick="document.getElementById('addRecordButton').click()">إضافة أول سجل</button></div>
+          </section>
+          <section class="surface-card validation-panel" id="validationPanel" hidden><div class="validation-heading"><div><span class="mini-label">مراجعة البيانات</span><h2>فحص جاهزية بيانات المصنع</h2><p id="validationSummary">جارٍ الفحص...</p></div><button class="icon-button" id="validationClose" aria-label="إغلاق الفحص">×</button></div><div class="validation-note">هذا الفحص يراجع اكتمال البيانات والعلاقات فقط. لا يشغّل Solver ولا ينشئ خطة إنتاج.</div><ul class="validation-list" id="validationDetails"></ul></section>
+        </section>
+
+        <section class="view-panel" id="view-placeholder" data-title="">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> وحدات النظام</div><h1 id="moduleTitle">عنوان الوحدة</h1><p id="moduleDescription">وصف الوحدة.</p></div><span class="coming-badge" id="moduleBadge">قيد التجهيز</span></div>
+          <div class="module-hero surface-card"><div class="module-hero-icon" id="moduleIcon"><svg><use href="#i-box"></use></svg></div><div class="module-hero-copy"><span class="mini-label">تعريف ونطاق الاستخدام</span><h2 id="moduleHeadline">هذه المساحة مخصصة لهذه الوحدة.</h2><p id="moduleBody">يمكنك استكمال بيانات المصنع من القائمة والانتقال إلى خطة الإنتاج.</p></div></div>
+          <div class="placeholder-grid"><article class="surface-card placeholder-tile"><span class="tile-number">01</span><h3 id="tileOneTitle">البيانات الأساسية</h3><p id="tileOneBody">ابدأ من سجلات المنتجات والماكينات والخامات والطلبات.</p><span class="tile-status">انظر صفحات البيانات</span></article><article class="surface-card placeholder-tile"><span class="tile-number">02</span><h3 id="tileTwoTitle">إدارة السجلات</h3><p id="tileTwoBody">يمكنك إضافة السجلات وتعديلها من صفحات البيانات.</p><span class="tile-status">انظر صفحات البيانات</span></article><article class="surface-card placeholder-tile"><span class="tile-number">03</span><h3 id="tileThreeTitle">الربط مع بقية النظام</h3><p id="tileThreeBody">راجع اكتمال البيانات من صفحة خطة الإنتاج.</p><span class="tile-status">انظر صفحات البيانات</span></article></div>
+          <div class="module-return"><button class="button button-secondary" data-go="dashboard">العودة إلى نظرة عامة</button></div>
+        </section>
+
+
+        <section class="view-panel" id="view-scenarios" data-title="السيناريوهات">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> MVP · نتيجتان فقط</div><h1>قارن تغييرًا واحدًا قبل اتخاذ القرار.</h1><p>تُبنى نسخة مؤقتة من بيانات خطة محفوظة؛ يُعاد تشغيل HiGHS على التعديل دون تغيير بيانات المصنع أو حفظ نتيجة السيناريو.</p></div><span class="coming-badge">تحليل مؤقت · غير معتمد</span></div>
+          <section class="surface-card plan-card">
+            <h2>1. اختر خطتك الأساسية</h2><p>اختر نتيجة سابقة محفوظة وتحقق من أنها صالحة. يمكن إنشاء الخطة الأساسية من صفحة «خطة الإنتاج» ثم حفظها.</p>
+            <div class="plan-form-row"><label>الخطة الأساسية<select id="scenarioBaseline"><option value="">اختر خطة محفوظة</option></select></label></div>
+            <h2>2. غيّر مدخلًا واحدًا</h2><p>أربعة أنواع تعديل فقط. القيم التي تكتبها هنا لا تحفظ في IndexedDB ولا تغيّر سجلات المصنع.</p>
+            <div class="plan-form-row"><label>نوع التعديل<select id="scenarioKind"><option value="material">الرصيد الابتدائي لخامة</option><option value="receipt">توريد إضافي لخامة بتاريخ محدد</option><option value="machineHours">ساعات ماكينة في يوم محدد</option><option value="order">كمية طلب عميل</option></select></label>
+              <label>الخامة / الماكينة / الطلب<select id="scenarioTarget"></select></label>
+              <label id="scenarioDateLabel" hidden>التاريخ<input id="scenarioDate" type="date"></label>
+              <label id="scenarioValueLabel">القيمة الجديدة<input id="scenarioValue" type="number" min="0" step="any" placeholder="اكتب الرقم بنفسك"></label></div>
+            <div class="plan-actions"><button class="button button-primary" type="button" id="scenarioRun">تشغيل السيناريو داخل HiGHS</button><button class="button button-danger" id="scenarioCancel" type="button" disabled>إلغاء السيناريو</button></div>
+            <div class="plan-status" role="status" aria-live="polite" id="scenarioStatus">اختر خطة محفوظة لبدء المقارنة.</div><div id="scenarioProgress" class="viz-progress" role="progressbar" aria-label="نشاط حساب السيناريو، لا يمثل نسبة الإنجاز" aria-valuetext="الحساب جارٍ" hidden><span></span></div>
+          </section>
+          <div id="scenarioCompare" hidden>
+            <section class="surface-card plan-card"><h2>مقارنة السيناريو بصريًا</h2><p class="viz-hint">القيم من نتيجتي HiGHS؛ لكل مؤشر مقياسه المستقل، والفروق الرقمية الدقيقة في الجدول أسفل الرسم.</p><div id="scenarioVisual" class="viz-graph" aria-live="polite"></div></section>
+            <section class="surface-card plan-card"><h2>3. مقارنة نتيجتين فقط</h2><p id="scenarioComparisonNote"></p><div class="plan-table-wrap"><table class="data-table" id="scenarioMetrics"></table></div><p class="plan-disclaimer">الفرق = السيناريو ناقص الأساس. الأرقام ناتجة عن حلَّين فعليَّين، أو عن الحل الأساسي المحفوظ بعد التحقق منه. لا تُقرّب كميات LP ولا تحفظ نتيجة السيناريو.</p></section>
+            <section class="surface-card plan-card"><h2>تغيرات خطة الإنتاج</h2><div class="plan-table-wrap"><table class="data-table" id="scenarioProduction"></table></div></section>
+            <section class="surface-card plan-card"><h2>تغير القيود Binding</h2><p>Binding لا يعني وحده أن القيد السبب الاقتصادي الحاسم. لا نعرض Shadow Prices للـMILP.</p><div id="scenarioBinding"></div></section>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-production" data-title="خطة الإنتاج">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> تخطيط حقيقي · التخطيط الرياضي</div><h1>خطة الإنتاج <span id="planDemoBadge" class="full-demo-badge" hidden>تجريبي</span></h1><p>نتائج HiGHS من بيانات المصنع الحالية. الحفظ اختياري لآخر 20 سجلًا، دون مصفوفة النموذج. في نموذج A تُعامل الماكينات المسجلة كبدائل لإنتاج المنتج كاملًا، وليست مراحل متتابعة.</p></div><span class="coming-badge">خطة محسوبة · غير معتمدة</span></div>
+          <section class="surface-card plan-card">
+            <h2>إعدادات التشغيل</h2><p>اكتب تاريخ بداية الخطة وعدد أيامها بنفسك. لن نملأ أرقامًا ناقصة تلقائيًا.</p>
+            <div class="plan-form-row"><label>تاريخ البداية<input type="date" id="planStartDate"></label><label>عدد الأيام (1–28)<input type="number" id="planDays" min="1" max="28" step="1" placeholder="أدخل عدد الأيام"></label><label>نوع الكميات<select id="planInteger"><option value="false">LP — كسور مسموحة</option><option value="true">MILP — أعداد صحيحة للمنتجات المنفصلة</option></select></label><label>زمن إعداد الماكينات (MILP فقط) <input type="checkbox" id="planSetup"> <small>مغلق افتراضيًا؛ عند تشغيله يخصم زمن إعداد الزوج مرة لكل يوم به إنتاج.</small></label></div>
+            <div class="plan-actions"><button class="button button-secondary" id="planCheck" type="button">فحص البيانات المطلوبة</button><button class="button button-primary" id="planRun" type="button">تشغيل HiGHS وإنشاء الخطة</button><button class="button button-danger" id="planCancel" type="button" disabled>إلغاء الحساب</button></div>
+            <div id="planStatus" class="plan-status" role="status" aria-live="polite">لم تُشغّل الخطة بعد.</div><div id="planProgress" class="viz-progress" role="progressbar" aria-label="نشاط حساب الخطة، لا يمثل نسبة الإنجاز" aria-valuetext="الحساب جارٍ" hidden><span></span></div>
+          </section>
+          <section class="surface-card plan-card" id="planMissingCard" hidden><h2>بيانات ناقصة — مطلوب منك إدخالها</h2><p>القيم أدناه خاصة بهذا التشغيل فقط؛ لن تُكتب في قاعدة البيانات أو ملف النسخ الاحتياطي. أدخل أرقامك الحقيقية ثم اضغط تشغيل.</p><div id="planMissingFields" class="plan-missing-grid"></div></section>
+          <section class="surface-card plan-card"><h2>نتائج التشغيل المحفوظة <span class="section-tag" id="planSavedCount">0 / 20</span></h2>
+          <p>كل نتيجة تحفظ بيانات التشغيل ومدخلاته وقيم المتغيرات وهوامش القيود فقط. لا تُحفظ معاملات النموذج ولا تُعتمد الخطة تلقائيًا.</p>
+          <div class="plan-actions"><button class="button button-primary" type="button" id="planSaveRun" hidden>حفظ الخطة الحالية</button><button class="button button-secondary" type="button" id="planRefreshHistory">تحديث القائمة</button><button class="button button-danger" type="button" id="planClearHistory">حذف كل النتائج</button></div>
+          <div class="plan-table-wrap"><table class="data-table"><thead><tr><th>وقت التشغيل</th><th>حالة Solver</th><th>الربح الحقيقي</th><th>حجم السجل</th><th>العمليات</th></tr></thead><tbody id="planSavedRows"><tr><td colspan="5">جاري التحميل…</td></tr></tbody></table></div></section>
+          <div id="planResults" hidden>
+            <section class="surface-card plan-card"><h2>لوحة الرسوم التشغيلية</h2><p class="viz-hint">جميع الرسوم مبنية على قيم الحل الذي عاد من HiGHS بعد فحص القيود. الرسم إضافة للجداول، ولا يغيّر البيانات أو طريقة الحساب.</p><div class="viz-grid"><article class="viz-tile"><h3>استغلال الماكينات</h3><div id="vizUtilization" class="viz-graph" role="group" aria-label="استغلال الماكينات"></div></article><article class="viz-tile"><h3>الإنتاج التراكمي عبر الأيام</h3><div id="vizCumulative" class="viz-graph" role="group" aria-label="الإنتاج التراكمي"></div></article><article class="viz-tile viz-wide"><h3>منحنى مخزون الخامات — رصيد نهاية اليوم</h3><div id="vizMaterials" class="viz-graph" role="group" aria-label="مخزون الخامات"></div></article><article class="viz-tile"><h3>الطلبات مقابل التسليم</h3><div id="vizOrders" class="viz-graph" role="group" aria-label="المطلوب والمسلم"></div></article><article class="viz-tile"><h3>مكونات الربح الفعلي</h3><div id="vizProfit" class="viz-graph" role="group" aria-label="الإيرادات والتكاليف والغرامات"></div></article></div></section>
+            <section class="surface-card plan-card"><h2>1. ملخص الخطة</h2><div id="planSummary" class="plan-metrics"></div><div id="planWarnings" class="plan-warnings"></div><p class="plan-disclaimer">الخطة محسوبة وغير معتمدة للتنفيذ. الربح الحقيقي منفصل عن القيمة الموزونة. لا يتم تقريب LP؛ استخدم MILP للكميات الصحيحة.</p></section>
+            <section class="surface-card plan-card"><h2>2. خطة الإنتاج اليومية</h2><div class="plan-table-wrap"><table class="data-table" id="planProductionTable"></table></div></section>
+            <section class="surface-card plan-card"><h2>3. الطلبات والتسليم</h2><div class="plan-table-wrap"><table class="data-table" id="planOrdersTable"></table></div></section>
+            <section class="surface-card plan-card"><h2>4. الخامات والمخزون</h2><div class="plan-table-wrap"><table class="data-table" id="planMaterialsTable"></table></div><h3>مخزون المنتجات النهائية</h3><div class="plan-table-wrap"><table class="data-table" id="planFinishedTable"></table></div></section>
+            <section class="surface-card plan-card"><h2>5. تفسير القيود (Binding)</h2><p>Binding يعني أن هامش القيد يساوي صفرًا تقريبًا. لا يعني بالضرورة أن رفع القيد سيُحسن الربح. لا نعرض أسعارًا ظلّية للـMILP.</p><div class="plan-table-wrap"><table class="data-table" id="planBindingTable"></table></div></section>
+          </div>
+        </section>
+
+        
+        <section class="view-panel" id="view-reports" data-title="التقارير">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> نتائج محسوبة · طباعة محلية</div><h1>تقارير خطة الإنتاج</h1><p>اختر الخطة الحالية أو إحدى الخطط المحفوظة. يُجهَّز تقرير عربي A4 من الحل الذي أعاده HiGHS واجتاز التحقق، ثم احفظه PDF من طباعة Brave.</p></div><span class="coming-badge">غير معتمد للتنفيذ</span></div>
+          <section class="surface-card plan-card report-controls"><h2>مصدر التقرير</h2><div class="plan-form-row"><label>اختر خطة<select id="reportSource"><option value="current">الخطة الحالية (آخر نتيجة ظهرت)</option></select></label></div><div class="plan-actions"><button class="button button-primary" type="button" id="reportGenerate">إنشاء التقرير</button><button class="button button-secondary" type="button" id="reportPrint" disabled>طباعة / حفظ PDF</button><button class="button button-secondary" type="button" id="reportRefresh">تحديث الخطط المحفوظة</button></div><p id="reportStatus" class="plan-status" role="status" aria-live="polite">اختر خطة ثم اضغط إنشاء التقرير.</p></section>
+          <div id="reportPrintable" class="report-document" dir="rtl" lang="ar" hidden></div>
+        </section>
+
+        <section class="view-panel" id="view-performance" data-title="اختبارات الأداء">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> اختبار محلي · بدون حفظ</div><h1>اختبار الأداء والاستجابة</h1><p>بيانات صناعية مولّدة ببذرة ثابتة، لا تختلط ببيانات مصنعك. تُنفَّذ كل مسألة داخل Blob Worker ويمكن إلغاؤها.</p></div></div>
+          <section class="surface-card plan-card"><h2>تجربة حجم واحد</h2><div class="plan-form-row">
+            <label>المنتجات × الماكينات × الأيام<select id="benchSize"><option value="5x3x7">5 × 3 × 7</option><option value="10x5x14">10 × 5 × 14</option><option value="20x10x28">20 × 10 × 28 (كبير)</option></select></label>
+            <label>نوع الحساب<select id="benchKind"><option>LP</option><option>MILP</option></select></label>
+            <label>المهلة المحددة لمحرك HiGHS<select id="benchLimit"><option value="10">10 ثوانٍ</option><option value="30" selected>30 ثانية (افتراضي)</option><option value="60">60 ثانية</option><option value="120">120 ثانية</option></select></label>
+          </div><div class="plan-actions"><button id="benchRun" class="button button-primary" type="button">تشغيل اختبار الأداء</button><button id="benchCancel" class="button button-danger" type="button" disabled>إلغاء الحساب الآن</button></div>
+          <p id="benchPulse" class="plan-disclaimer" aria-live="polite">لم يبدأ اختبار بعد.</p><div id="benchStatus" class="plan-status" role="status" aria-live="polite">اختبر LP ثم MILP.</div>
+          <p class="plan-disclaimer">الحد الزمني داخل Solver؛ يوجد حد أمان إضافي بعده بـ15 ثانية، وقد لا يلتزم Solver بمهلته فورًا في المسائل الكبيرة. انتهاء الوقت بلا حل صالح لا يعني وجود خطة. كميات LP لا تُقرَّب تلقائيًا.</p></section>
+          <section class="surface-card plan-card"><h2>نتائج الاختبارات في هذا التبويب</h2><div class="plan-table-wrap"><table class="data-table"><thead><tr><th>الحجم</th><th>النوع</th><th>بناء النموذج</th><th>وقت الحل</th><th>المتغيرات / القيود</th><th>الحالة</th><th>فحص القيود</th></tr></thead><tbody id="benchRows"><tr><td colspan="7">لا توجد اختبارات بعد.</td></tr></tbody></table></div></section>
+        </section>
+
+        <section class="view-panel" id="view-settings" data-title="الإعدادات">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> تفضيلات التطبيق</div><h1>الإعدادات <span id="fullDemoBadge" class="full-demo-badge" hidden>تجريبي · ليس مصنعًا حقيقيًا</span></h1><p>معلومات بيئة التشغيل والإعدادات العامة لمساحة العمل.</p></div></div>
+          <section class="surface-card settings-card full-demo-settings-card" aria-labelledby="fullDemoHeading">
+            <div class="card-heading"><div><h2 id="fullDemoHeading">مصنع ملابس تجريبي كامل <span class="full-demo-badge">تجريبي</span></h2><p>8 منتجات · 5 خلايا إنتاج بديلة · 6 خامات · 12 طلبًا · خطة 14 يومًا. أرقام صناعية اصطناعية، ليست أسعارًا حقيقية.</p></div></div>
+            <p class="plan-disclaimer"><strong>تنبيه قبل التحميل:</strong> سيتم استبدال بيانات المصنع الحالية وحذف الخطط المحفوظة واستبدال إعدادات التخطيط. سيبدأ تنزيل نسخة JSON احتياطية، ولن يحدث الاستبدال إلا بعد أن تؤكد بنفسك حفظها.</p>
+            <p class="plan-disclaimer"><strong>قصة تعارض الإدارات:</strong> المبيعات تريد تسليم الطلبات مبكرًا وبكميات كبيرة؛ مدير الإنتاج لديه ساعات ماكينات محدودة وزمن إعداد؛ المخازن ترفض زيادة رصيد نهاية اليوم عن سقف محدد لكل منتج. بعد تحميل المصنع الثاني، شغّل MILP مع تفعيل الإعداد، واحفظ خطته، ثم استخدم «السيناريوهات» لتغيير توريد القطن أو ساعات ماكينة أو كمية طلب ومقارنة القرار.</p>
+            <div class="plan-actions"><button id="loadFullDemoButton" class="button button-primary" type="button">تحميل مصنع تجريبي كامل</button> <button id="loadConflictDemoButton" class="button button-secondary" type="button">تحميل مصنع تعارض الإدارات (تجريبي)</button><span id="fullDemoStatus" class="plan-disclaimer" aria-live="polite">لا يتم تغيير أي بيانات بمجرد فتح هذه الصفحة.</span></div>
+          </section>
+          <div class="settings-layout"><section class="surface-card settings-card"><div class="card-heading"><div><h2>بيئة التشغيل</h2><p>معلومات أساسية عن الجهاز والمتصفح.</p></div></div><div class="settings-row"><div><strong>المتصفح المعتمد</strong><small>Brave هو المتصفح الأساسي للاختبار.</small></div><span class="settings-value">Brave</span></div><div class="settings-row"><div><strong>المتصفح الثانوي</strong><small>يمكن استخدامه للاختبار الإضافي.</small></div><span class="settings-value">Microsoft Edge</span></div><div class="settings-row"><div><strong>طريقة التشغيل</strong><small>فتح الملف مباشرة من مجلد المشروع.</small></div><span class="settings-value code-value">file://</span></div><div class="settings-row"><div><strong>التخزين المحلي</strong><small>حفظ بيانات المصنع في IndexedDB.</small></div><span class="settings-value" id="storageStatus">جارٍ التحقق</span></div><div class="settings-row"><div><strong>الاتصال بالإنترنت</strong><small>موارد الواجهة محلية بالكامل.</small></div><span class="settings-value green-value">غير مطلوب</span></div></section><section class="surface-card settings-card"><div class="card-heading"><div><h2>عن النظام</h2><p>الإصدار الحالي ونطاق المرحلة.</p></div></div><div class="about-mark"><div class="brand-mark large"><svg><use href="#i-layers"></use></svg></div><div><strong>Factory Decision Intelligence</strong><small>نظام الذكاء التشغيلي للمصانع</small></div></div><div class="settings-row"><div><strong>إصدار الواجهة</strong><small>إدارة بيانات المصنع محليًا.</small></div><span class="settings-value">0.5.0-ب</span></div><div class="settings-row"><div><strong>مرحلة التنفيذ</strong><small>إدارة المنتجات والماكينات والخامات والطلبات.</small></div><span class="settings-value">نسخة تجريبية MVP</span></div><div class="settings-row"><div><strong>اختبارات النموذج الرياضي</strong><small>اختبر الحالات المرجعية دون تعديل بيانات المصنع.</small></div><a class="settings-value" href="phase4b-tests.html">فتح مختبر 4-ب ↗</a></div><div class="settings-row"><div><strong>محرك Solver</strong><small>يُستخدم في مختبر 4-ب وفي تشغيل الخطة 5-أ.</small></div><span class="settings-value">HiGHS.js 1.16.1</span></div></section></div>
+        </section>
+      </div>
+
+      <footer class="main-footer"><span>مصنع · نظام الذكاء التشغيلي والتحسين الرياضي</span><span>واجهة محلية مستقلة <i></i> Brave هو المتصفح الأساسي</span></footer>
+    </main>
+  </div>
+
+
+  <div class="modal-backdrop record-modal-backdrop" id="recordModal" aria-hidden="true"><section class="record-modal" role="dialog" aria-modal="true" aria-labelledby="recordModalTitle"><button class="icon-button modal-close" id="recordModalClose" aria-label="إغلاق">×</button><div class="record-modal-heading"><span class="mini-label">بيانات المصنع</span><h2 id="recordModalTitle">إضافة سجل</h2><p id="recordModalSubtitle">أدخل البيانات المطلوبة.</p></div><form id="recordForm"><div class="record-form-grid" id="recordFormFields"></div><div class="record-form-actions"><button type="button" class="button button-secondary" id="recordCancel">إلغاء</button><button type="submit" class="button button-primary">حفظ السجل</button></div></form></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="helpModal" aria-hidden="true"><section class="help-modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><button class="icon-button modal-close" id="helpClose" aria-label="إغلاق"><svg><use href="#i-close"></use></svg></button><span class="modal-icon"><svg><use href="#i-help"></use></svg></span><h2 id="helpTitle">مساعدة سريعة</h2><p>تعرف على خطوات الاستخدام من الجولة الترحيبية، ثم افتح الصفحات المناسبة من القائمة.</p><div class="help-tour-actions"><button type="button" class="button button-primary" id="helpRestartInteractive">إعادة الجولة التفاعلية</button><button type="button" class="button button-secondary" id="helpWelcomeSlides">عرض شاشات الترحيب</button></div><ul><li>أضف المنتجات والماكينات والخامات وطلبات العملاء من القائمة الجانبية.</li><li>استخدم البحث والفرز للوصول إلى السجلات.</li><li>تُحفظ البيانات تلقائيًا في IndexedDB على هذا الجهاز.</li><li>استخدم «فحص جاهزية البيانات» لمراجعة الحقول والعلاقات الناقصة.</li><li>يمكن تحميل بيانات مصنع ملابس تجريبية، أو مسح البيانات بعد التأكيد.</li><li>يمكن تصدير واستيراد نسخة JSON بعد فحص سلامتها والتأكيد قبل الاستبدال.</li><li>يمكنك تسجيل التوريدات المستقبلية ومخزون المنتج النهائي وأزمنة/طاقات أزواج المنتج والماكينة وساعات الماكينات حسب اليوم.</li><li>يمكن تشغيل HiGHS وحفظ النتيجة اختياريًا، واسترجاع آخر 20 سجلًا وحذف أي سجل.</li><li>Brave هو المتصفح الأساسي المعتمد، وEdge اختياري.</li></ul><button class="button button-primary modal-done" id="helpDone">فهمت</button></section></div>
+
+<div class="tour-backdrop" id="firstTour" aria-hidden="true"><section class="tour-dialog" role="dialog" aria-modal="true" aria-labelledby="tourTitle" dir="rtl"><div class="tour-top"><span class="tour-kicker">دليلك السريع · <span id="tourPosition">1 من 4</span></span><button type="button" id="tourClose" class="tour-exit" aria-label="إغلاق الجولة">×</button></div><div class="tour-mark" aria-hidden="true">✦</div><h2 id="tourTitle"></h2><p id="tourText"></p><p id="tourNote" class="tour-note" hidden></p><div id="tourChoice" class="tour-choice" hidden><button type="button" class="button button-primary" id="tourStartInteractive">ابدأ الجولة التفاعلية</button><button type="button" class="button button-secondary" id="tourTryDemo">جرّب مصنعًا تجريبيًا</button></div><div class="tour-dots" id="tourDots" aria-hidden="true"></div><label class="tour-never"><input type="checkbox" id="tourNever"> لا تعرض هذه الجولة مرة أخرى</label><div class="tour-actions"><button type="button" class="button button-secondary" id="tourSkip">تخطي</button><button type="button" class="button button-secondary" id="tourPrevious">السابق</button><button type="button" class="button button-primary" id="tourNext">التالي</button></div></section></div>
+
+<div class="guided-layer" id="guidedShade" hidden aria-hidden="true" dir="rtl">
+  <div class="guided-spot" id="guidedSpot" hidden aria-hidden="true"></div>
+  <section class="guided-card" id="guidedCard" role="dialog" aria-modal="true" aria-labelledby="guidedTitle">
+    <div class="guided-meta"><span id="guidedPosition">١ من ٩</span><button class="guided-close" type="button" id="guidedFinish">إنهاء ×</button></div>
+    <h2 id="guidedTitle"></h2><p id="guidedText"></p>
+    <div class="guided-progress" aria-hidden="true"><span id="guidedFill"></span></div>
+    <div class="guided-actions"><button class="button button-secondary" id="guidedPrevious" type="button">السابق</button><button class="button button-primary" id="guidedNext" type="button">التالي</button></div>
+  </section>
+</div>
+<div class="guided-done-wrap" id="guidedDone" hidden aria-hidden="true" dir="rtl"><section class="guided-done" role="dialog" aria-modal="true"><h2>أحسنت، انتهت الجولة.</h2><p>الخطوة التالية: أدخل بيانات مصنعك ثم افحص الجاهزية قبل حساب الخطة.</p><div class="guided-actions"><button id="guidedDoneClose" type="button" class="button button-secondary">إغلاق</button><button id="guidedDoneNext" type="button" class="button button-primary">ابدأ بخطة الإنتاج</button></div></section></div>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/data-manager.js"></script>
+  <script src="assets/js/full-demo-factory.js"></script>
+  <script src="assets/js/conflict-demo-factory.js"></script>
+  <script src="assets/js/data-tools.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/welcome-view.js"></script>
+  <script src="assets/js/onboarding.js"></script>
+  <script src="libraries/highs/highs-worker.bundle.js"></script>
+  <script src="assets/js/highs-model-adapter.js"></script>
+  <script src="assets/js/production-model.js"></script>
+  <script src="assets/js/plan-preparation.js"></script>
+  <script src="assets/js/run-history.js"></script>
+  <script src="assets/js/visual-charts.js"></script>
+  <script src="assets/js/production-view.js"></script>
+  <script src="assets/js/report-view.js"></script>
+  <script src="assets/js/scenario-core.js"></script>
+  <script src="assets/js/scenario-view.js"></script>
+  <script src="assets/js/performance-benchmark.js"></script>
+  <script src="assets/js/performance-view.js"></script>
+</body>
+</html>
