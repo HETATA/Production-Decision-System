@@ -1,0 +1,144 @@
+/* =====================================================================
+   Review fixes — Dec 2026
+   Loaded last so it wins over app.css / onboarding.css without touching
+   the original component rules. Sections: contrast, type scale, tables,
+   charts, forms, settings, mobile.
+   ===================================================================== */
+
+/* ---------- 1) Readable text on every surface ---------- */
+.plan-status{background:#17303f;color:#d9ecff;border:1px solid #2c4d64}
+.plan-status.plan-error{background:#3d1d1f;color:#ffcaca;border-color:#6d3438}
+.plan-warning{background:#3a2d14!important;color:#ffd79b!important}
+.plan-ok{background:#15301f;color:#a9e8c4!important}
+.plan-missing-grid{color:var(--text)}
+.plan-input-item{background:var(--surface-raised);border-color:var(--line);color:var(--text)}
+.plan-input-item input{background:var(--surface-solid);color:var(--text);border-color:var(--line)}
+.plan-disclaimer,.plan-summary{background:var(--surface-raised);color:var(--text);border-color:var(--line)}
+.plan-card p,.plan-card .plan-disclaimer{color:var(--muted-2)}
+.plan-card h3{color:var(--text)}
+.button-danger{color:#ffb4b4;background:#3a2022;border-color:#6b3a3d}
+.button-danger:hover{color:#ffd7d7;background:#4a2729;border-color:#8b4a4e}
+.button-secondary{color:var(--text)}
+.data-table td{color:var(--muted-2)}
+.data-table td:first-child{color:var(--text);font-weight:700}
+.data-table th{color:var(--muted-2);background:var(--surface-raised)}
+.data-table tbody tr:hover{background:var(--surface-raised)}
+.table-action{color:var(--muted-2);background:var(--surface-raised);border-color:var(--line)}
+.table-action.edit{color:#a8d3ff;background:#1b2c3f;border-color:#2d4a6b}
+.table-action.delete{color:#ffb8b8;background:#3a2224;border-color:#6b3a3d}
+.record-count{background:var(--surface-subtle);color:var(--text);border-color:var(--line)}
+.data-info-strip{background:var(--surface-raised);color:var(--text);border-color:var(--line)}
+.data-info-strip small,.data-info-strip strong{color:var(--muted-2)}
+.data-info-strip strong{color:var(--text)}
+.search-box input,.sort-controls select,.sort-direction{background:var(--surface-raised);color:var(--text);border-color:var(--line)}
+.search-box input::placeholder{color:var(--muted)}
+#backupSizeEstimate{background:var(--surface-raised);color:var(--muted-2);border-color:var(--line)}
+.utility-copy small{color:var(--muted-2)}
+.utility-actions .button-secondary{color:var(--text)}
+/* «تجريبي» badge: keep the amber chip readable on dark and light surfaces */
+.workspace-copy .full-demo-badge,#globalDemoBadge.full-demo-badge,#fullDemoBadge,#planDemoBadge{color:#815000!important;background:#ffe8ad!important;border-color:#f0cf86!important}
+/* Empty-state + modal surfaces */
+.data-empty strong,.record-modal-heading strong{color:var(--text)}
+.data-empty p{color:var(--muted)}
+.backup-safety-dialog{background:var(--surface-solid)!important;color:var(--text)!important;border:1px solid var(--line)}
+.backup-safety-dialog h2{color:var(--text)}
+.backup-safety-check{background:var(--surface-raised);color:var(--text)}
+.backup-safety-dialog .button-danger{color:#ffb4b4;background:#3a2022;border-color:#6b3a3d}
+
+/* ---------- 2) Minimum readable type (review: nothing under 12px) ---------- */
+.brand-copy span,.workspace-avatar,.workspace-copy span,.nav-caption,.nav-item span,.nav-item small,
+.sidebar-note strong,.sidebar-note small,.sidebar-footer,.breadcrumb,.offline-pill,.help-button,
+.profile-avatar,.profile-name,.eyebrow,.button,.banner-kicker,.text-button,.section-heading p,
+.card-heading p,.section-tag,.stat-label,.stat-foot,.progress-count,.step-number,.step-copy strong,
+.step-copy small,.step-action,.step-state,.status-indicator,.status-row strong,.status-row small,
+.status-value,.status-footnote,.bottom-note strong,.bottom-note p,.note-version,.coming-badge,
+.mini-label,.module-hero-copy p,.tile-number,.placeholder-tile p,.tile-status,.settings-row strong,
+.settings-row small,.settings-value,.about-mark strong,.about-mark small,.main-footer,.toast,
+.help-modal p,.help-modal li,.data-info-strip strong,.data-info-strip small,.record-count,
+.search-box input,.sort-controls label,.sort-controls select,.sort-direction,.table-meta,
+.data-table th,.data-table td,.table-action,.data-empty p,.validation-heading p,.validation-note,
+.validation-list li strong,.validation-list li span,.record-modal-heading p,.form-field>label,
+.form-field input:not([type="checkbox"]),.form-field textarea,.form-field select,.field-hint,
+.switch-control,.material-row select,.material-row input,.add-material-row,.utility-copy strong,
+.utility-copy small,.utility-actions .button,.plan-metric small,.plan-table-wrap td,.plan-table-wrap th,
+.viz-graph svg text,.viz-graph .viz-legend,.report-eyebrow,.report-table,.report-figures .viz-legend span,
+.report-figures .viz-hint,.home-eyebrow,.home-count-grid span,.home-step-links .button,
+.full-demo-badge,.viz-caption,.viz-readout,.viz-hint,.plan-hint{font-size:12px;line-height:1.7}
+.plan-metric strong{font-size:19px}
+.data-table td,.data-table th{padding:11px 13px}
+
+/* ---------- 3) Charts: readable, explained, hoverable ---------- */
+.viz-graph{overflow:visible}
+.viz-graph svg{overflow:visible}
+.viz-graph svg text{fill:var(--muted-2);font-size:12px}
+.viz-graph svg .viz-value{fill:var(--text);font-weight:700}
+.viz-graph svg .viz-diff{fill:var(--primary);font-weight:700}
+.viz-graph svg .viz-gridline{stroke:var(--line);stroke-width:1}
+.viz-graph svg .viz-bar{transform:none;transition:opacity .15s ease}
+.viz-graph svg .viz-bar:hover{opacity:.82}
+.viz-graph svg .viz-dot:hover{r:5}
+.viz-graph svg .viz-line{stroke-width:2.6}
+.viz-tile{padding:16px}
+.viz-tile h3{font-size:14px;color:var(--text)}
+.viz-caption{margin:8px 0 0;color:var(--muted);line-height:1.7}
+.viz-unit-title{margin:14px 0 4px;font-size:12px;color:var(--primary);font-weight:700}
+.viz-readout{margin:6px 0 0;min-height:1.6em;color:var(--text);font-weight:600}
+.viz-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.viz-legend-item{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface-raised);color:var(--text);font-size:12px;cursor:pointer}
+.viz-legend-item.off{opacity:.45;text-decoration:line-through}
+.viz-legend-dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+.viz-legend span{color:var(--text)}
+
+/* ---------- 4) Tables: show that they scroll on narrow screens ---------- */
+.data-table-wrap{position:relative}
+.data-table-wrap.scrollable::after{content:"";position:absolute;top:0;bottom:0;left:0;width:26px;pointer-events:none;background:linear-gradient(to left,rgba(16,20,24,0),rgba(16,20,24,.85))}
+.scroll-hint{display:none;margin:8px 0 0;color:var(--primary);font-size:12px;font-weight:600}
+.scroll-hint.show{display:block}
+
+/* ---------- 5) Forms: Arabic validation bubbles ---------- */
+.form-field input:invalid:not(:placeholder-shown),.form-field select:invalid{border-color:#a35252}
+.form-field .field-hint.error{color:#ffb4b4}
+
+/* ---------- 6) Settings: long text collapses into «تفاصيل» ---------- */
+details.review-details{background:var(--surface-raised);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:12px 0}
+details.review-details>summary{cursor:pointer;padding:12px 0;color:var(--primary);font-weight:700;font-size:12px;list-style:none}
+details.review-details>summary::-webkit-details-marker{display:none}
+details.review-details>summary::before{content:"▸ ";color:var(--primary)}
+details.review-details[open]>summary::before{content:"▾ "}
+details.review-details[open]{padding-bottom:12px}
+details.review-details p{margin:4px 0 10px;color:var(--muted-2);line-height:1.9}
+#fullDemoStatus{display:block;margin-top:10px}
+
+/* ---------- 7) Mobile (≤480px): topbar and chrome ---------- */
+@media (max-width: 480px){
+  .offline-pill{display:none!important}
+  .topbar-actions{gap:6px}
+  #logoutButton{padding:6px 9px;min-height:32px;font-size:12px}
+  .profile-name{display:none}
+  .topbar{padding:0 14px}
+  .main-footer{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 16px 18px}
+  .main-footer span:last-child{flex-wrap:wrap}
+  .viz-tile{padding:12px}
+  .plan-card{padding:14px}
+  .data-table td,.data-table th{padding:10px 11px}
+  .plan-actions .button{flex:1 1 auto}
+}
+@media (max-width: 700px){
+  .content-wrap{padding-right:14px;padding-left:14px}
+}
+
+/* ---------- 8) In-app confirm dialog (replaces window.confirm) ---------- */
+.confirm-backdrop{position:fixed;inset:0;z-index:32000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,10,14,.72);direction:rtl}
+.confirm-dialog{width:min(100%,520px);background:var(--surface-solid);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.confirm-text{margin:0 0 18px;color:var(--text);line-height:1.9;font-size:14px;white-space:pre-wrap}
+.confirm-dialog .plan-actions{justify-content:flex-start;gap:10px}
+
+/* ---------- 9) Remaining light-on-dark leaks found by the automated audit ---------- */
+.utility-copy strong{color:var(--text)}
+.sort-controls label{color:var(--muted-2)}
+.search-box{background:var(--surface-raised);border-color:var(--line)}
+.search-box svg{color:var(--muted-2)}
+.plan-form-row input,.plan-form-row select,.plan-form-row textarea,.plan-form-row .plan-input-item input{background:var(--surface-raised);color:var(--text);border-color:var(--line)}
+.plan-form-row input::placeholder,.plan-form-row textarea::placeholder{color:var(--muted)}
+.workspace-copy .full-demo-badge{align-self:flex-start;width:auto;flex:0 0 auto}
+.settings-value.code-value{color:var(--muted-2)}

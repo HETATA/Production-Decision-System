@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="assets/css/welcome.css">
   <link rel="stylesheet" href="assets/css/onboarding.css">
   <link rel="stylesheet" href="assets/css/reports.css">
+  <link rel="stylesheet" href="assets/css/fixes.css">
 </head>
 <body>
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -279,15 +280,15 @@
           <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> تفضيلات التطبيق</div><h1>الإعدادات <span id="fullDemoBadge" class="full-demo-badge" hidden>تجريبي · ليس مصنعًا حقيقيًا</span></h1><p>معلومات بيئة التشغيل والإعدادات العامة لمساحة العمل.</p></div></div>
           <section class="surface-card settings-card full-demo-settings-card" aria-labelledby="fullDemoHeading">
             <div class="card-heading"><div><h2 id="fullDemoHeading">مصنع ملابس تجريبي كامل <span class="full-demo-badge">تجريبي</span></h2><p>8 منتجات · 5 خلايا إنتاج بديلة · 6 خامات · 12 طلبًا · خطة 14 يومًا. أرقام صناعية اصطناعية، ليست أسعارًا حقيقية.</p></div></div>
-            <p class="plan-disclaimer"><strong>تنبيه قبل التحميل:</strong> سيتم استبدال بيانات المصنع الحالية وحذف الخطط المحفوظة واستبدال إعدادات التخطيط. سيبدأ تنزيل نسخة JSON احتياطية، ولن يحدث الاستبدال إلا بعد أن تؤكد بنفسك حفظها.</p>
-            <p class="plan-disclaimer"><strong>قصة تعارض الإدارات:</strong> المبيعات تريد تسليم الطلبات مبكرًا وبكميات كبيرة؛ مدير الإنتاج لديه ساعات ماكينات محدودة وزمن إعداد؛ المخازن ترفض زيادة رصيد نهاية اليوم عن سقف محدد لكل منتج. بعد تحميل المصنع الثاني، شغّل MILP مع تفعيل الإعداد، واحفظ خطته، ثم استخدم «السيناريوهات» لتغيير توريد القطن أو ساعات ماكينة أو كمية طلب ومقارنة القرار.</p>
+            <details class="review-details"><summary>تفاصيل: ماذا يستبدل تحميل المصنع التجريبي؟</summary><p><strong>تنبيه قبل التحميل:</strong> سيتم استبدال بيانات المصنع الحالية وحذف الخطط المحفوظة واستبدال إعدادات التخطيط. سيبدأ تنزيل نسخة JSON احتياطية، ولن يحدث الاستبدال إلا بعد أن تؤكد بنفسك حفظها.</p></details>
+            <details class="review-details"><summary>تفاصيل: قصة تعارض الإدارات وكيف تجرّبها</summary><p><strong>قصة تعارض الإدارات:</strong> المبيعات تريد تسليم الطلبات مبكرًا وبكميات كبيرة؛ مدير الإنتاج لديه ساعات ماكينات محدودة وزمن إعداد؛ المخازن ترفض زيادة رصيد نهاية اليوم عن سقف محدد لكل منتج. بعد تحميل المصنع الثاني، شغّل MILP مع تفعيل الإعداد، واحفظ خطته، ثم استخدم «السيناريوهات» لتغيير توريد القطن أو ساعات ماكينة أو كمية طلب ومقارنة القرار.</p></details>
             <div class="plan-actions"><button id="loadFullDemoButton" class="button button-primary" type="button">تحميل مصنع تجريبي كامل</button> <button id="loadConflictDemoButton" class="button button-secondary" type="button">تحميل مصنع تعارض الإدارات (تجريبي)</button><span id="fullDemoStatus" class="plan-disclaimer" aria-live="polite">لا يتم تغيير أي بيانات بمجرد فتح هذه الصفحة.</span></div>
           </section>
           <div class="settings-layout"><section class="surface-card settings-card"><div class="card-heading"><div><h2>بيئة التشغيل</h2><p>معلومات أساسية عن الجهاز والمتصفح.</p></div></div><div class="settings-row"><div><strong>المتصفح المعتمد</strong><small>Brave مناسب للتجربة على الموقع المنشور أو من الملف المحلي.</small></div><span class="settings-value">Brave</span></div><div class="settings-row"><div><strong>متصفح بديل</strong><small>يمكن استخدام متصفح حديث يدعم IndexedDB وWebCrypto.</small></div><span class="settings-value">Microsoft Edge</span></div><div class="settings-row"><div><strong>طريقة التشغيل</strong><small>نسخة الملف تفتح من جهازك، والنسخة المنشورة عبر HTTPS.</small></div><span class="settings-value code-value" id="runtimeProtocol">جارٍ التحديد</span></div><div class="settings-row"><div><strong>التخزين المحلي</strong><small>حفظ بيانات المصنع في IndexedDB.</small></div><span class="settings-value" id="storageStatus">جارٍ التحقق</span></div><div class="settings-row"><div><strong>الاتصال بالإنترنت</strong><small>الموقع المنشور يحتاج إنترنت عند فتح الصفحة، وحسابات المستخدمين لا تتزامن بين الأجهزة.</small></div><span class="settings-value" id="runtimeConnection">جارٍ التحديد</span></div></section><section class="surface-card settings-card"><div class="card-heading"><div><h2>عن النظام</h2><p>الإصدار الحالي ونطاق المرحلة.</p></div></div><div class="about-mark"><div class="brand-mark large"><svg><use href="#i-layers"></use></svg></div><div><strong>Factory Decision Intelligence</strong><small>نظام الذكاء التشغيلي للمصانع</small></div></div><div class="settings-row"><div><strong>إصدار الواجهة</strong><small>التخطيط والسيناريوهات والتقارير وحسابات المستخدمين المحلية.</small></div><span class="settings-value">نسخة تجريبية MVP</span></div><div class="settings-row"><div><strong>مرحلة التنفيذ</strong><small>وظائف التخطيط والتقارير متاحة؛ يلزم مراجعة النتائج قبل التنفيذ.</small></div><span class="settings-value">نسخة تجريبية MVP</span></div><div class="settings-row"><div><strong>اختبارات النموذج الرياضي</strong><small>اختبر الحالات المرجعية دون تعديل بيانات المصنع.</small></div><a class="settings-value" href="phase4b-tests.html">اختبارات النموذج الرياضي ↗</a></div><div class="settings-row"><div><strong>محرك Solver</strong><small>يُستخدم لتشغيل الخطة والسيناريوهات واختبارات النموذج.</small></div><span class="settings-value">HiGHS.js 1.16.1</span></div></section></div>
         </section>
       </div>
 
-      <footer class="main-footer"><span>مصنع · نظام الذكاء التشغيلي والتحسين الرياضي</span><span>بياناتك على جهازك <i></i> Brave هو المتصفح الأساسي</span></footer>
+      <footer class="main-footer"><span>مصنع · نظام الذكاء التشغيلي والتحسين الرياضي</span><span>بياناتك على جهازك <i></i> تُحفظ محليًا في هذا المتصفح</span></footer>
     </main>
   </div>
 
@@ -342,5 +343,6 @@
   <script src="assets/js/performance-benchmark.js"></script>
   <script src="assets/js/performance-view.js"></script>
   <script src="assets/js/access.js"></script>
+  <script src="assets/js/fixes.js"></script>
 </body>
 </html>

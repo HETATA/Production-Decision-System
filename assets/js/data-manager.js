@@ -369,12 +369,15 @@
     if (!record) return;
     var blocked = dependencyMessage(activeType, record);
     if (blocked) { notify(blocked); return; }
-    if (!global.confirm("هل تريد حذف هذا السجل نهائيًا؟")) return;
-    storage.deleteRecord(activeType, id).then(function () {
-      return allData();
-    }).then(function () {
-      renderCurrent(); updateDashboardCounts(); notify("تم حذف السجل.");
-    }).catch(function (error) { notify("تعذر حذف السجل: " + error.message); });
+    var ask=(global.FDISAsk||function(message){return Promise.resolve(global.confirm(message));});
+    return ask("هل تريد حذف هذا السجل نهائيًا؟",{danger:true,okText:"حذف"}).then(function (confirmed) {
+      if (!confirmed) return;
+      return storage.deleteRecord(activeType, id).then(function () {
+        return allData();
+      }).then(function () {
+        renderCurrent(); updateDashboardCounts(); notify("تم حذف السجل.");
+      }).catch(function (error) { notify("تعذر حذف السجل: " + error.message); });
+    });
   }
   function displayValue(type, record, key) {
     if (key === "compatibleMachineIds") return String((record.compatibleMachineIds || []).length);
@@ -664,7 +667,18 @@
 
   function initialize() {
     bindEvents();
-    allData().then(updateDashboardCounts).catch(function (error) { notify("تعذر تحميل بيانات المصنع: " + error.message); });
+    var loadDashboard = function () {
+      allData().then(updateDashboardCounts).catch(function (error) { notify("تعذر تحميل بيانات المصنع: " + error.message); });
+    };
+    // Hosted builds are locked behind the local account gate: reading data before
+    // sign-in only produced an error alert on first visit.
+    global.setTimeout(function () {
+      if (global.FDISAccess && typeof global.FDISAccess.isLocked === "function" && global.FDISAccess.isLocked()) {
+        global.addEventListener("fdis:account-ready", loadDashboard, { once: true });
+        return;
+      }
+      loadDashboard();
+    }, 0);
   }
 
   global.FDISDataManager = {

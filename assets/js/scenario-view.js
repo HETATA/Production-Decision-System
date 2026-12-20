@@ -2,7 +2,9 @@
 (function(root){'use strict';
 var $=id=>document.getElementById(id), rows=[],baseline=null,worker=null,busy=false,watchdog=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function fmt(n){return Number.isFinite(n)?Number(n.toFixed(5)).toLocaleString('ar-EG',{maximumFractionDigits:5}):'—';}
+function tidy(n,d){var r=Number(Number(n).toFixed(d==null?2:d));return Object.is(r,-0)?0:r;}
+function fmt(n,d){return Number.isFinite(n)?tidy(n,d).toLocaleString('ar-EG',{maximumFractionDigits:d==null?2:d}):'—';}
+function dmy(iso){var p=String(iso||'').slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:String(iso||'');}
 function status(msg,bad){$('scenarioStatus').textContent=msg;$('scenarioStatus').className='plan-status'+(bad?' plan-error':'');}
 function updateTargets(){
  if(!baseline)return;
@@ -30,14 +32,14 @@ function display(nextInput,nextModel,nextAudit,nextResult,change){
  var b=FDISScenarioCore.metrics(nextInput,nextAudit,nextModel);
  var names=[['الربح الحقيقي','profit'],['الهدف الموزون','weighted'],['الإنتاج','produced'],['التسليم','delivered'],['العجز','shortage'],['التأخير (وحدة × يوم)','lateUnitDays'],['عدد القيود Binding','binding']];
  var cell=(x,key)=>key==='binding'?x.binding.length:x[key];
- $('scenarioMetrics').innerHTML='<thead><tr><th>المؤشر</th><th>الخطة الأساسية</th><th>السيناريو</th><th>الفرق</th></tr></thead><tbody>'+names.map(function(pair){var before=cell(a,pair[1]),after=cell(b,pair[1]);return '<tr><td>'+esc(pair[0])+'</td><td>'+fmt(before)+'</td><td>'+fmt(after)+'</td><td>'+fmt(after-before)+'</td></tr>';}).join('')+'</tbody>';
+ $('scenarioMetrics').innerHTML='<thead><tr><th>المؤشر</th><th>الخطة الأساسية</th><th>السيناريو</th><th>الفرق</th></tr></thead><tbody>'+names.map(function(pair){var before=cell(a,pair[1]),after=cell(b,pair[1]);return '<tr><td>'+esc(pair[0])+'</td><td>'+fmt(before)+'</td><td>'+fmt(after)+'</td><td>'+(Math.abs(after-before)<1e-9?'٠':fmt(after-before))+'</td></tr>';}).join('')+'</tbody>';
  var oldBinding=new Set(a.binding),newBinding=new Set(b.binding);
  var added=b.binding.filter(k=>!oldBinding.has(k)),released=a.binding.filter(k=>!newBinding.has(k));
  $('scenarioBinding').innerHTML='<p><strong>قيود أصبحت Binding:</strong> '+(added.length?esc(added.join('، ')):'لا يوجد')+'</p><p><strong>قيود لم تعد Binding:</strong> '+(released.length?esc(released.join('، ')):'لا يوجد')+'</p>';
  var changedProduction=[];
  nextInput.products.forEach(function(p,pi){nextInput.machines.forEach(function(m,mi){for(var t=0;t<nextInput.config.days;t++){
   var key='x_'+pi+'_'+mi+'_'+t,old=Number(baseline.audit.values[key]||0),newValue=Number(nextAudit.values[key]||0);
-  if(Math.abs(newValue-old)>1e-5)changedProduction.push([FDISScenarioCore.dateAt(nextInput.config.startDate,t),p.name,m.name,fmt(old),fmt(newValue),fmt(newValue-old)]);
+  if(Math.abs(newValue-old)>1e-5)changedProduction.push([dmy(FDISScenarioCore.dateAt(nextInput.config.startDate,t)),p.name,m.name,fmt(old),fmt(newValue),fmt(newValue-old)]);
  }})});
  $('scenarioProduction').innerHTML='<thead><tr><th>التاريخ</th><th>المنتج</th><th>الماكينة</th><th>أساسي</th><th>معدل</th><th>الفرق</th></tr></thead><tbody>'+(changedProduction.length?changedProduction.map(function(row){return '<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>';}).join(''):'<tr><td colspan="6">لم تتغير كميات الإنتاج.</td></tr>')+'</tbody>';
  $('scenarioComparisonNote').textContent='الأساس: '+baseline.result.Status+' / المعدل: '+nextResult.Status+' — كلتا الخطتين اجتازتا فحص القيود. التعديل: '+change.type+'. لا تحفظ نتائج السيناريو.';

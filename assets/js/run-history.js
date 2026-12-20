@@ -13,7 +13,11 @@ function pack(input,model,raw,audit){if(!audit.feasible)throw Error('لا يمك
 }
 function list(){return storage.getAll('production_runs').then(function(rows){return rows.sort(function(a,b){return String(b.createdAt).localeCompare(String(a.createdAt));});});}
 function save(input,model,raw,audit){var row=pack(input,model,raw,audit);return list().then(function(rows){
- if(rows.length>=LIMIT && !root.confirm('يوجد بالفعل '+LIMIT+' سجلًا. حفظ الخطة الجديدة سيحذف أقدم نتيجة محفوظة فقط. هل توافق؟'))return null;
+ if(rows.length<LIMIT)return true;
+ var ask=(root.FDISAsk||function(message){return Promise.resolve(root.confirm(message));});
+ return ask('يوجد بالفعل '+LIMIT+' سجلًا. حفظ الخطة الجديدة سيحذف أقدم نتيجة محفوظة فقط. هل توافق؟');
+}).then(function(ok){
+ if(!ok)return null;
  return storage.saveProductionRun(row,LIMIT).then(function(){return row;});
 });}
 function remove(id){return storage.deleteRecord('production_runs',id);}

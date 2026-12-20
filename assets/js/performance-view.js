@@ -6,8 +6,11 @@ function update(message,isError){$('benchStatus').textContent=message;$('benchSt
 function stop(message,failed){runId++;if(w){w.terminate();w=null;}clearTimeout(watchdog);clearInterval(heartbeat);busy=false;$('benchRun').disabled=false;$('benchCancel').disabled=true;if(message)update(message,failed);}
 function render(){var tbody=$('benchRows');tbody.replaceChildren();results.forEach(function(r){var tr=document.createElement('tr');[r.size,r.kind,r.buildMs+' ms',r.solveMs===null?'—':r.solveMs+' ms',r.variables+' / '+r.constraints,r.status,r.audit].forEach(function(c){var td=document.createElement('td');td.textContent=c;tr.appendChild(td);});tbody.appendChild(tr);});}
 function selected(){var parts=$('benchSize').value.split('x').map(Number);return {p:parts[0],m:parts[1],d:parts[2],kind:$('benchKind').value};}
-function run(){if(busy)return;var spec=selected(),maxSeconds=Number($('benchLimit').value);if(![10,30,60,120].includes(maxSeconds)){update('اختر حدًا زمنيًا صالحًا.',true);return;}
- if(spec.p===20&&spec.kind==='MILP'&&!confirm('اختبار 20×10×28 بالأعداد الصحيحة شديد الصعوبة وقد يتجاوز المهلة. هل تريد تشغيله مع إمكانية الإلغاء؟'))return;
+async function run(){if(busy)return;var spec=selected(),maxSeconds=Number($('benchLimit').value);if(![10,30,60,120].includes(maxSeconds)){update('اختر حدًا زمنيًا صالحًا.',true);return;}
+ if(spec.p===20&&spec.kind==='MILP'){
+  var ask=(window.FDISAsk||function(message){return Promise.resolve(window.confirm(message));});
+  if(!(await ask('اختبار 20×10×28 بالأعداد الصحيحة شديد الصعوبة وقد يتجاوز المهلة. هل تريد تشغيله مع إمكانية الإلغاء؟')))return;
+ }
  var input=FDISBenchmark.generate(spec.p,spec.m,spec.d,spec.kind==='MILP');busy=true;$('benchRun').disabled=true;$('benchCancel').disabled=false;var myId=++runId,t0=performance.now(),model,buildMs;
  try{model=FDISProductionModel.build(input);buildMs=performance.now()-t0;w=FDISHighsAdapter.createWorker();}catch(e){stop('تعذر إنشاء النموذج أو عامل الحساب: '+e.message,true);return;}
  var solvingAt=0,beats=0;

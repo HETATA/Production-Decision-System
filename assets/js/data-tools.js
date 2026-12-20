@@ -135,7 +135,9 @@
   }
 
   function loadDemoData() {
-    if (!global.confirm("سيتم استبدال قوائم المنتجات والماكينات والخامات والطلبات الحالية ببيانات مصنع ملابس تجريبية. لن تتغير إعدادات التطبيق. هل تريد المتابعة؟")) return;
+    var ask=(global.FDISAsk||function(message){return Promise.resolve(global.confirm(message));});
+    return ask("سيتم استبدال قوائم المنتجات والماكينات والخامات والطلبات الحالية ببيانات مصنع ملابس تجريبية. لن تتغير إعدادات التطبيق. هل تريد المتابعة؟", { okText: "تحميل البيانات" }).then(function (confirmed) {
+    if (!confirmed) return false;
     var demo = createDemoData();
     storage.replaceFactoryData(demo)
       .then(function () { return storage.put("app_meta", {key:"full_demo_marker",enabled:false}); })
@@ -148,6 +150,7 @@
         else notify("تم تحميل البيانات، لكن فحص الجاهزية اكتشف " + result.errors.length + " خطأ. راجع لوحة الفحص.");
       })
       .catch(function (error) { notify("تعذر تحميل البيانات التجريبية: " + (error && error.message ? error.message : "خطأ غير معروف")); });
+    });
   }
 
   // The same explicit backup + checkbox gate used by JSON import. No data is
@@ -167,8 +170,10 @@
   function loadFullDemoData(kind) {
     var conflict = kind === "conflict";
     if (!(conflict ? global.FDISConflictDemoFactory : global.FDISFullDemoFactory)) { fullDemoStatus("ملف بيانات المصنع التجريبي غير موجود. لم تتغير البيانات."); return Promise.resolve(false); }
-    if (!global.confirm("تنبيه: سيتم استبدال جميع بيانات المصنع، وإعدادات التخطيط، والخطط المحفوظة حاليًا بمصنع تجريبي اصطناعي. سيبدأ تنزيل نسخة احتياطية، ثم يلزم تأكيد صريح منك. هل تواصل؟")) {
-      fullDemoStatus("أُلغيت العملية قبل أي تعديل على بياناتك."); return Promise.resolve(false);
+    var ask=(global.FDISAsk||function(message){return Promise.resolve(global.confirm(message));});
+    return ask("تنبيه: سيتم استبدال جميع بيانات المصنع، وإعدادات التخطيط، والخطط المحفوظة حاليًا بمصنع تجريبي اصطناعي. سيبدأ تنزيل نسخة احتياطية، ثم يلزم تأكيد صريح منك. هل تواصل؟", { danger: true, okText: "تحميل المصنع التجريبي" }).then(function (confirmed) {
+    if (!confirmed) {
+      fullDemoStatus("أُلغيت العملية قبل أي تعديل على بياناتك."); return false;
     }
     var button = el(conflict ? "loadConflictDemoButton" : "loadFullDemoButton");
     if (button) button.disabled = true;
@@ -205,11 +210,14 @@
       fullDemoStatus((replacementCommitted ? "تم استبدال البيانات، لكن تعذر إكمال التهيئة أو الفحص: " : "تعذر تحميل المصنع قبل اعتماد الاستبدال: ") + (error && error.message ? error.message : String(error)));
       return false;
     }).finally(function () { if (button) button.disabled = false; });
+    });
   }
 
   function clearAllData() {
-    if (!global.confirm("تأكيد نهائي: سيتم حذف جميع المنتجات والماكينات والخامات والطلبات وإعدادات التطبيق المحفوظة محليًا من هذا المتصفح. لا يمكن التراجع عن هذه العملية. هل تريد المسح؟")) return;
-    storage.clearAll()
+    var ask=(global.FDISAsk||function(message){return Promise.resolve(global.confirm(message));});
+    return ask("تأكيد نهائي: سيتم حذف جميع المنتجات والماكينات والخامات والطلبات وإعدادات التطبيق المحفوظة محليًا من هذا المتصفح. لا يمكن التراجع عن هذه العملية. هل تريد المسح؟", { danger: true, okText: "مسح كل البيانات" }).then(function (confirmed) {
+    if (!confirmed) return false;
+    return storage.clearAll()
       .then(function () { return storage.initialize(); })
       .then(refreshAfterChange)
       .then(refreshFullDemoBadge)
@@ -218,6 +226,7 @@
         notify("تم مسح كل البيانات المحلية. أُعيد إنشاء بيانات تعريف التطبيق فقط.");
       })
       .catch(function (error) { notify("تعذر مسح البيانات: " + (error && error.message ? error.message : "خطأ غير معروف")); });
+    });
   }
 
   function fnv1a32(text) {
@@ -256,7 +265,9 @@
         var bytes = new TextEncoder().encode(text).byteLength;
         var showSize = (bytes / 1024).toFixed(1) + " KiB (" + bytes.toLocaleString() + " bytes)";
         var sizeBox=el("backupSizeEstimate");if(sizeBox)sizeBox.textContent="حجم التصدير الحالي: "+showSize;
-        if (!global.confirm("حجم ملف النسخة الاحتياطية: " + showSize + "\nعدد النتائج المحفوظة: " + (stores.production_runs||[]).length + " / 20\nهل تريد تنزيل النسخة؟")) return;
+        var ask=(global.FDISAsk||function(message){return Promise.resolve(global.confirm(message));});
+        return ask("حجم ملف النسخة الاحتياطية: " + showSize + "\nعدد النتائج المحفوظة: " + (stores.production_runs||[]).length + " / 20\nهل تريد تنزيل النسخة؟", { okText: "تنزيل النسخة" }).then(function (confirmed) {
+        if (!confirmed) return;
         var blob = new Blob([text], { type: "application/json;charset=utf-8" });
         var url = URL.createObjectURL(blob);
         var link = document.createElement("a");
@@ -268,6 +279,7 @@
         link.remove();
         global.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
         notify("تم تجهيز نسخة JSON سليمة للتنزيل.");
+        });
       })
       .catch(function (error) { notify("تعذر تصدير النسخة الاحتياطية: " + (error && error.message ? error.message : "خطأ غير معروف")); });
   }
@@ -531,7 +543,9 @@
       var summary = "الملف سليم، وسيستبدل بيانات المصنع والنتائج المحفوظة.\n"+
         "المنتجات: " + counts.products + "، الماكينات: " + counts.machines + "، الخامات: " + counts.materials + "، الطلبات: " + counts.orders + ".\n"+
         "سيبدأ تنزيل نسخة احتياطية من بياناتك الحالية أولًا. هل تريد متابعة إجراءات الاستيراد؟";
-      if (!global.confirm(summary)) return false;
+      var ask=(global.FDISAsk||function(message){return Promise.resolve(global.confirm(message));});
+      return ask(summary, { okText: "استيراد النسخة" }).then(function (confirmed) {
+      if (!confirmed) return false;
       return offerSafetyBackup().then(function (safety) {
         return explicitBackupAcknowledgement(safety).then(function (confirmed) {
           if (!confirmed) { notify("تم إلغاء الاستيراد؛ بياناتك لم تتغير."); return false; }
@@ -540,6 +554,7 @@
             notify("تم استيراد النسخة بعد تأكيد حفظ النسخة الاحتياطية."); return true;
           });
         });
+      });
       });
     });
   }
